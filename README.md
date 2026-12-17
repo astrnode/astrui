@@ -1,6 +1,17 @@
 # Astrui
 
-Astrui is a React 19 component library with TypeScript types and light and dark theme tokens. This workspace contains the [library](packages/astrui) and an [interactive component catalog](apps/ui-preview).
+[![npm version](https://img.shields.io/npm/v/@astrnode/astrui)](https://www.npmjs.com/package/@astrnode/astrui)
+[![CI](https://github.com/astrnode/astrui/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrnode/astrui/actions/workflows/ci.yml?query=branch%3Adevelop)
+[![Codecov](https://codecov.io/gh/astrnode/astrui/branch/develop/graph/badge.svg)](https://app.codecov.io/gh/astrnode/astrui)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Astrui is a React 19 component library with TypeScript types and light and dark theme tokens.
+
+Astrui is built for Astrnode’s products. Its components, themes, and API follow Astrnode’s design and application needs. Other projects are welcome to use it where those choices fit.
+
+[Browse the live component catalog](https://astrui.astrnode.com/) to try components and explore their options.
+
+This workspace contains the [library](packages/astrui) and the [catalog source](apps/ui-preview).
 
 ## Development
 
@@ -19,6 +30,8 @@ pnpm check-types
 pnpm test
 pnpm build
 ```
+
+Run `pnpm test -- --coverage` to generate the library coverage report at `packages/astrui/coverage/lcov.info`. Codecov reports coverage on pull requests for review.
 
 ## Contribution workflow
 
