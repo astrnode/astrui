@@ -1,0 +1,54 @@
+name: Dependabot patch auto-merge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  schedule:
+    - cron: '21 7 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Evaluate eligibility without merging
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: dependabot-patch-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.repository == 'astrnode/astrui' &&
+      github.ref == 'refs/heads/develop' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: read
+    steps:
+      # Check out the trusted default branch commit, which supplies the merge policy.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: false
+          install: false
+      - name: Evaluate eligible Dependabot patches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          VALIDATED_HEAD: ${{ github.event.workflow_run.head_sha }}
+        run: node .github/scripts/dependabot-auto-merge.mjs
