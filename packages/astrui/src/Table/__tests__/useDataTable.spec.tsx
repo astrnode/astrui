@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { renderHook, act } from "@testing-library/react";
+import { render, renderHook, act } from "@testing-library/react";
 import {
   getCoreRowModel,
+  flexRender,
   useReactTable,
   type ColumnDef,
 } from "@tanstack/react-table";
@@ -168,4 +169,23 @@ describe("useDataTable", () => {
       expect(result.current.astruiOptions.data).toEqual(options.data);
     });
   });
+});
+
+it("renders accessor fallbacks and accessor-free cells with generated IDs", () => {
+  type Record = { name?: string; count: number };
+  const { result } = renderHook(() => useDataTable<Record>({
+    data: [{ count: 3 }],
+    columns: [
+      { header: "Empty field", accessorKey: "name" },
+      { header: "Static", Cell: ({ row }) => <strong>{row.original.count} items</strong> },
+      { header: "Blank" },
+    ],
+    enableRowActions: true,
+  }));
+  const cells = result.current.getRowModel().rows[0].getAllCells();
+  expect(cells.map((cell) => cell.column.id)).toEqual(["name", "col-1", "col-2", "astrui-row-actions"]);
+  const { container } = render(<div>{cells.map((cell) => (
+    <span key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</span>
+  ))}</div>);
+  expect(container.textContent).toBe("3 items");
 });

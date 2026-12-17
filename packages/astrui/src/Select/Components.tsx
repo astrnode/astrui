@@ -1,6 +1,5 @@
 import type {
   GroupBase,
-  GroupHeadingProps,
   IndicatorsContainerProps,
   ClearIndicatorProps,
   DropdownIndicatorProps,
@@ -80,15 +79,6 @@ const DropdownIndicator = <
     }}
   />
 );
-
-const GroupHeading = (props: GroupHeadingProps<any>) => {
-  const { children } = props;
-  return (
-    <div className="cursor-default">
-      <div>{children}</div>
-    </div>
-  );
-};
 
 const Option = <
   Option,

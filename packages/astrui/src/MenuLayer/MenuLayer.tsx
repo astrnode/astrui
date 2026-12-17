@@ -355,7 +355,6 @@ export function MenuLayerBackdrop({ layer }: { layer: MenuLayerState }) {
             event.stopPropagation();
             layer.dismiss(event.nativeEvent, "backdropClick");
           }}
-          onWheel={(event) => event.stopPropagation()}
         />
       ))}
     </FloatingPortal>

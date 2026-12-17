@@ -9,3 +9,8 @@ it("uses the active theme accent for a labeled spinner of a custom size", () => 
   expect(indicator).toHaveStyle({ width: "24px", height: "24px" });
   expect(indicator).toHaveAttribute("style", expect.stringContaining("var(--color-accent)"));
 });
+
+it("uses the active accent for the track when requested", () => {
+  render(<Spinner label="Saving" trackColor="accent" color="red" />);
+  expect(screen.getByRole("status", { name: "Saving" }).style.borderInlineStartColor).toBe("var(--color-accent)");
+});

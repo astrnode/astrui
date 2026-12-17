@@ -122,3 +122,15 @@ describe("DataTableRowActionMenu", () => {
     });
   });
 });
+
+it("lets an action close its own menu", () => {
+  const row = createMockRow({ id: "note", name: "Notes" });
+  render(<DataTableRowActionMenu row={row} renderRowActionMenuItems={({ closeMenu }) => [
+    <button key="close" onClick={closeMenu}>Finish</button>,
+  ]} />);
+  const trigger = screen.getByRole("button", { name: "Row actions" });
+  fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+});

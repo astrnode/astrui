@@ -44,6 +44,7 @@ export const GalleryLightbox = ({
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const currentImage = images[currentIndex];
+  const currentImageId = currentImage?.id;
   const hasMultipleImages = images.length > 1;
   const fullscreenSupported =
     typeof document !== "undefined" && document.fullscreenEnabled;
@@ -96,11 +97,13 @@ export const GalleryLightbox = ({
     }
   }, [onError]);
 
-  const downloadCurrentImage = async () => {
-    if (!currentImage || !onDownload || isDownloading) return;
+  const downloadCurrentImage = async (
+    image: GalleryBrowserImage,
+    download: NonNullable<GalleryLightboxProps["onDownload"]>,
+  ) => {
     setIsDownloading(true);
     try {
-      await onDownload(currentImage);
+      await download(image);
     } catch (error) {
       onError?.(error);
     } finally {
@@ -156,15 +159,16 @@ export const GalleryLightbox = ({
   }, [images.length, updateThumbnailScroll]);
 
   useEffect(() => {
+    if (currentImageId === undefined) return;
     const selectedThumbnail = thumbnailsRef.current?.querySelector(
-      `[data-gallery-thumbnail="${CSS.escape(currentImage?.id ?? "")}"]`,
+      `[data-gallery-thumbnail="${CSS.escape(currentImageId)}"]`,
     );
     selectedThumbnail?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
       inline: "center",
     });
-  }, [currentImage?.id]);
+  }, [currentImageId]);
 
   const thumbnailStripStyle = useMemo(
     () => ({
@@ -220,7 +224,7 @@ export const GalleryLightbox = ({
                 className="text-white hover:bg-white/15"
                 disabled={isDownloading}
                 onClick={withoutClickPropagation(
-                  () => void downloadCurrentImage(),
+                  () => void downloadCurrentImage(currentImage, onDownload),
                 )}
                 title="Download image"
               >

@@ -45,3 +45,26 @@ describe("SearchDialog", () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 });
+
+it("handles an inactive dialog, wraps upward, and supports pointer selection after clearing", () => {
+  const items = [{ id: "a", title: "Alpha" }, { id: "b", title: "Beta" }];
+  const onSelect = vi.fn();
+  const onClose = vi.fn();
+  const { rerender } = render(<SearchDialog open={false} items={items} onSelect={onSelect} onClose={onClose} />);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  rerender(<SearchDialog open items={items} onSelect={onSelect} onClose={onClose} />);
+  const field = screen.getByRole("combobox");
+  fireEvent.keyDown(field, { key: "ArrowUp" });
+  expect(screen.getByRole("option", { name: "Beta" })).toHaveAttribute("aria-selected", "true");
+  fireEvent.keyDown(field, { key: "x" });
+  expect(onSelect).not.toHaveBeenCalled();
+  fireEvent.change(field, { target: { value: "Bet" } });
+  fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+  expect(field).toHaveValue("");
+  const beta = screen.getByRole("option", { name: "Beta" });
+  fireEvent.mouseEnter(beta);
+  expect(beta).toHaveAttribute("aria-selected", "true");
+  fireEvent.click(beta);
+  expect(onSelect).toHaveBeenCalledExactlyOnceWith(items[1], "");
+  expect(onClose).toHaveBeenCalledOnce();
+});

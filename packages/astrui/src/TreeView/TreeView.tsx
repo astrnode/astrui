@@ -131,7 +131,8 @@ export const Tree = <T extends object>(props: TreeProps<T>) => {
   const [{ registry, registerTreeItem }] = useState(createTreeItemRegistry);
   const [{ registry: nodeRegistry, registerTreeItem: registerNodeItem }] =
     useState(createNodeRenderRegistry);
-  const [lastAction, setLastAction] = useState<TreeAction | null>(null);
+  const [lastAction, setLastAction] =
+    useState<Extract<TreeAction, { type: "instruction" }> | null>(null);
 
   const lastStateRef = useRef<TreeItemType<T>[]>(props.data);
 
@@ -144,24 +145,14 @@ export const Tree = <T extends object>(props: TreeProps<T>) => {
       return;
     }
 
-    if (lastAction.type === "instruction") {
-      const { element } = nodeRegistry.get(lastAction.itemId) ?? {};
-      if (element) {
-        element.animate(
-          [
-            {
-              backgroundColor: "var(--color-surface-active)",
-            },
-            {},
-          ],
-          {
-            duration: 300,
-            easing: "cubic-bezier(0.25, 0.1, 0.25, 1.0)",
-            iterations: 1,
-          },
-        );
-      }
-    }
+    nodeRegistry.get(lastAction.itemId)?.element.animate(
+      [{ backgroundColor: "var(--color-surface-active)" }, {}],
+      {
+        duration: 300,
+        easing: "cubic-bezier(0.25, 0.1, 0.25, 1.0)",
+        iterations: 1,
+      },
+    );
   }, [lastAction, nodeRegistry]);
 
   useEffect(() => {
@@ -247,16 +238,14 @@ export const Tree = <T extends object>(props: TreeProps<T>) => {
           source.data.uniqueContextId === context.uniqueContextId,
         onDrop(args) {
           const { location, source } = args;
-          // didn't drop on anything
-          if (!location.current.dropTargets.length) {
+          const target = location.current.dropTargets[0];
+          if (!target) {
             return;
           }
 
           if (source.data.type === "tree-item") {
             const itemId = source.data.id as string;
 
-            const target = location.current.dropTargets[0];
-            if (!target) return;
             const targetId = target.data.id as string;
 
             const instruction: Instruction | null = extractInstruction(
