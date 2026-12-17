@@ -78,9 +78,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           image="$PREVIEW_IMAGE:sha-$GITHUB_SHA"
-          docker push "$image"
+          # Push the tested platform directly, without the BuildKit attestation index.
+          docker push --platform linux/amd64 "$image"
           develop_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/develop" --jq '.object.sha')
           if [[ "$develop_sha" == "$GITHUB_SHA" ]]; then
             docker tag "$image" "$PREVIEW_IMAGE:latest"
-            docker push "$PREVIEW_IMAGE:latest"
+            docker push --platform linux/amd64 "$PREVIEW_IMAGE:latest"
           fi
