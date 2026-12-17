@@ -294,6 +294,7 @@
     "@testing-library/react": "16.3.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@vitest/coverage-v8": "4.1.12",
     "jsdom": "26.1.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
