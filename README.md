@@ -43,18 +43,6 @@ For a release:
 2. Merge the release PR with a merge commit after `validate` and `release-source` pass. The [npm release workflow](.github/workflows/publish.yml) builds and checks a tarball from the merge commit. When trusted publishing is enabled, it publishes that tarball and records the version as a Git tag and GitHub Release.
 3. Open a PR from `main` back to `develop` to sync the release commit and consumed changesets. Use a merge commit to keep the branch history shared.
 
-### First npm release
-
-An npm maintainer for `@astrnode` publishes the first release with two-factor authentication. Download the `astrui-<commit SHA>` artifact from the successful npm release workflow on `main`. Extract it, sign in with `npm login`, and publish the verified tarball using its actual filename.
-
-```sh
-npm publish ./astrnode-astrui-0.1.2.tgz --access public
-```
-
-Run the npm release workflow from `main` with **Record a verified manual npm publish in GitHub** selected. It checks the registry integrity against the rebuilt tarball before recording the tag and GitHub Release.
-
-When the next version is ready to release, add a GitHub Actions trusted publisher in the npm package settings. Use organization `astrnode`, repository `astrui`, workflow filename `publish.yml`, and environment `npm`. Allow direct publishing and set the Actions repository variable `NPM_PUBLISH_ENABLED` to `true`. Complete the first trusted publish within two days of creating that connection.
-
 ## Preview container
 
 Pull and run the published catalog on port 8080.
@@ -74,18 +62,10 @@ The [UI preview image workflow](.github/workflows/ui-preview-image.yml) builds a
 
 ## Using the library
 
-After the first npm release, install the package with `pnpm add @astrnode/astrui`.
-
-Build the package tarball from this workspace.
+Install the [published package](https://www.npmjs.com/package/@astrnode/astrui) in your React 19 project.
 
 ```sh
-pnpm --dir packages/astrui pack
-```
-
-In another React 19 project, install the tarball using the path printed by `pnpm pack`.
-
-```sh
-pnpm add /path/to/astrui-package.tgz
+pnpm add @astrnode/astrui
 ```
 
 ```tsx
