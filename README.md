@@ -47,7 +47,7 @@ When the next version is ready to release, add a GitHub Actions trusted publishe
 Pull and run the published catalog on port 8080.
 
 ```sh
-docker run --rm -p 8080:8080 astrnode/astrui-preview:latest
+docker run --rm -p 8080:8080 ghcr.io/astrnode/astrui-preview:latest
 ```
 
 Build from the repository root to test a local change.
@@ -57,7 +57,7 @@ docker build -f apps/ui-preview/Dockerfile -t astrui-preview .
 bash scripts/smoke-preview-image.sh astrui-preview
 ```
 
-The [UI preview image workflow](.github/workflows/ui-preview-image.yml) builds and tests a Linux AMD64 image. On `develop`, it pushes the tested image to Docker Hub with a `sha-<commit SHA>` tag and updates `latest` when that commit is still the branch tip. Once the Docker Hub repository is ready, set `DOCKERHUB_USERNAME` and the push token secret `DOCKERHUB_TOKEN` in the GitHub `dockerhub` environment. Set the repository variable `DOCKERHUB_PREVIEW_ENABLED` to `true`, then run the workflow on `develop` for the first push.
+The [UI preview image workflow](.github/workflows/ui-preview-image.yml) builds and tests a Linux AMD64 image. On `develop`, it pushes the tested image to GitHub Container Registry with a `sha-<commit SHA>` tag and updates `latest` when that commit is still the branch tip. The workflow uses GitHub's built-in token to publish. Set the package visibility to **Public** in GitHub after the first push so anyone can pull the image.
 
 ## Using the library
 
