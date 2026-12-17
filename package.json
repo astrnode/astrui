@@ -12,6 +12,7 @@
     "test": "turbo test"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "turbo": "2.11.14"
   }
 }
