@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/@astrnode/astrui)](https://www.npmjs.com/package/@astrnode/astrui)
 [![CI](https://github.com/astrnode/astrui/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrnode/astrui/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Codecov](https://codecov.io/gh/astrnode/astrui/branch/develop/graph/badge.svg)](https://app.codecov.io/gh/astrnode/astrui)
+[![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Astrui is a React 19 component library with TypeScript types and light and dark theme tokens.
