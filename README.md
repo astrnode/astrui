@@ -31,7 +31,7 @@ pnpm test
 pnpm build
 ```
 
-Run `pnpm test -- --coverage` to generate the library coverage report at `packages/astrui/coverage/lcov.info`. Codecov reports coverage on pull requests for review.
+Run `pnpm test -- --coverage` to generate the library coverage report at `packages/astrui/coverage/lcov.info`. Pull requests into `develop` require 98% Codecov coverage on changed library lines.
 
 ## Contribution workflow
 
