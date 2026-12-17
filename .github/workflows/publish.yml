@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       record_only:
-        description: Record a verified manual npm publish in GitHub.
+        description: Record an existing npm version in GitHub after verifying its integrity.
         type: boolean
         default: true
 
