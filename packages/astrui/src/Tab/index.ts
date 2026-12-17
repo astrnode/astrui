@@ -1,0 +1,4 @@
+"use client";
+
+export { Tab } from "./Tab.js";
+export type { TabProps } from "./Tab.js";

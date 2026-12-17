@@ -1,0 +1,45 @@
+import { createContext } from "react";
+
+import {
+  attachInstruction,
+  extractInstruction,
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
+import { DropIndicator } from "./DropIndicator.js";
+
+import type { TreeAction, TreeItem } from "./tree.js";
+
+export type TreeContextValue = {
+  dispatch: (action: TreeAction) => void;
+  uniqueContextId: Symbol;
+  getPathToItem: (itemId: string) => string[];
+  getMoveTargets: ({ itemId }: { itemId: string }) => TreeItem[];
+  getChildrenOfItem: (itemId: string) => TreeItem[];
+  registerTreeItem: (args: {
+    itemId: string;
+    element: HTMLElement;
+    actionMenuTrigger: HTMLElement;
+  }) => void;
+  registerNodeItem: (args: { itemId: string; element: HTMLElement }) => void;
+};
+
+export const TreeContext = createContext<TreeContextValue>({
+  dispatch: () => {},
+  uniqueContextId: Symbol("uniqueId"),
+  getPathToItem: () => [],
+  getMoveTargets: () => [],
+  getChildrenOfItem: () => [],
+  registerTreeItem: () => {},
+  registerNodeItem: () => {},
+});
+
+export type DependencyContext = {
+  DropIndicator: typeof DropIndicator;
+  attachInstruction: typeof attachInstruction;
+  extractInstruction: typeof extractInstruction;
+};
+
+export const DependencyContext = createContext<DependencyContext>({
+  DropIndicator: DropIndicator,
+  attachInstruction: attachInstruction,
+  extractInstruction: extractInstruction,
+});

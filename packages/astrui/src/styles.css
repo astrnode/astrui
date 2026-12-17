@@ -1,0 +1,65 @@
+/* Component-level styles for the UI package */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "react-datepicker/dist/react-datepicker.css" layer(components);
+@import "react-image-crop/dist/ReactCrop.css" layer(components);
+
+@source "./**/*.{ts,tsx}";
+@source not "./**/*.spec.tsx";
+@source not "./**/__tests__";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer utilities {
+  .astrui-button-group > button:has(+ button) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .astrui-button-group > button + button {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .astrui-button-group > button[data-variant="outlined"] + button[data-variant="outlined"] {
+    border-inline-start-width: 0;
+  }
+
+  .astrui-button-group > button:focus-visible {
+    z-index: 1;
+  }
+
+  .astrui-scrollbar {
+    scrollbar-color: var(--color-scrollbar-thumb-hidden) transparent;
+    scrollbar-width: auto;
+    transition: scrollbar-color 160ms ease-out;
+  }
+
+  .astrui-scrollbar:not([data-scrollbar-active]):is(:hover, :focus-within),
+  .astrui-scrollbar[data-scrollbar-active="true"] {
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  }
+
+  .astrui-scrollbar[data-scrollbar-active="true"][data-scrollbar-hovered="true"] {
+    scrollbar-color: var(--color-scrollbar-thumb-hover) transparent;
+  }
+
+  .astrui-scrollbar-stable {
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astrui-scrollbar {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .astrui-scrollbar,
+  .astrui-scrollbar[data-scrollbar-active="true"],
+  .astrui-scrollbar[data-scrollbar-active="true"][data-scrollbar-hovered="true"] {
+    forced-color-adjust: auto;
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}

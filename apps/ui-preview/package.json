@@ -1,0 +1,27 @@
+{
+  "name": "ui-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check-types": "tsc",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astrnode/astrui": "workspace:*",
+    "@babel/parser": "7.28.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@types/node": "24.19.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react-swc": "3.11.0",
+    "typescript": "5.8.3",
+    "vite": "7.3.8"
+  }
+}

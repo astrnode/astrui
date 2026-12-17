@@ -1,0 +1,176 @@
+@theme static {
+  --new-100: #fafbfc;
+  --new-200: #f3f4f4;
+  --new-300: #e7e9e6;
+  --new-400: #dfdee0;
+  --new-500: #777985;
+  --new-600: #a8aba8;
+  --new-800: #434243;
+  /* dark colors */
+  --dark-100: #d8dbde;
+  --dark-200: #747980;
+  --dark-700: #343941;
+  --dark-800: #292c32;
+  --dark-900: #23252b;
+  --dark-1000: #181b1e;
+
+  /* essential colors */
+  --grey-50: #eff2f4;
+  --grey-100: #f8fafb;
+  --grey-200: #eff0f2;
+  --grey-300: #dcdfe5;
+  --grey-400: #d0d3d8;
+  --grey-900: #27272a;
+  --blue: #4d80f0;
+  --pink: #cf679e;
+  --red: #ff445d;
+  --orange: #d47f00;
+  --violet: #6b17d6;
+  --green: #0b8560;
+  --BW-black: #2b2d2d;
+  --BW-white: #ffffff;
+  --black: #2b2d2d;
+  --white: #ffffff;
+  /* fonts */
+  --font-lemon-milk: "lemonMilk", "lemonMilk Fallback", sans-serif;
+  --font-inter: "Inter", "Inter Fallback", sans-serif;
+  /* --surface-graphic: #F0F5FC; */
+  /* #F8FAFB */
+  /* --sky-50: #F8FAFB; duplicate of --grey-100 */
+  --sky-100: #f0f5fc;
+  --sky-200: #dce5f6;
+  --sky-300: #dbe1f0;
+
+  /* colors */
+  --color-dark-100: var(--dark-100);
+  --color-dark-200: var(--dark-200);
+  --color-dark-700: var(--dark-700);
+  --color-dark-800: var(--dark-800);
+  --color-dark-900: var(--dark-900);
+  --color-dark-1000: var(--dark-1000);
+
+  /* surfaces */
+  --color-surface-button: var(--dark-800);
+  --color-surface-button-text: var(--BW-white);
+  --color-surface-text: var(--new-800);
+  --color-surface-text-muted: var(--new-500);
+  --color-surface-default: var(--new-100);
+  --color-surface-alt: var(--new-200);
+  --color-surface-active: var(--new-400);
+  --color-surface-icon: var(--new-600);
+  --color-surface-border: var(--new-300);
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f6f7f6;
+  --color-surface-accent: var(--blue);
+  --color-surface-hover: var(--grey-100);
+  --color-surface-blue: var(--blue);
+  --color-surface-pink: var(--pink);
+  --color-surface-red: var(--red);
+  --color-surface-orange: var(--orange);
+  --color-surface-violet: var(--violet);
+  --color-surface-green: var(--green);
+  --color-surface-black: var(--BW-black);
+  --color-surface-white: var(--BW-white);
+  --color-surface-footer: var(--grey-900);
+  --color-scrollbar-thumb: color-mix(
+    in srgb,
+    var(--color-surface-text) 22%,
+    transparent
+  );
+  --color-scrollbar-thumb-hidden: rgb(
+    from var(--color-scrollbar-thumb) r g b / 0
+  );
+  --color-scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--color-surface-text) 36%,
+    transparent
+  );
+  /* borders */
+  --color-border-primary: var(--grey-300);
+  --color-border-graphic: var(--sky-200);
+  /* graphics */
+  --color-graphics-background: var(--grey-100);
+  --color-graphics-skeleton-text: #dcdfe5;
+  --color-graphics-skeleton-text-bold: #d0d3d8;
+  --color-graphics-fill: var(--sky-100);
+  --color-graphics-alias-card: #eff0f2;
+  --color-text: #000000;
+  --color-accent: #4d80f0;
+  --color-accent-text-light: #000000;
+  --color-accent-text-dark: #ffffff;
+  --color-accent-text: var(--color-accent-text-light);
+}
+
+@layer theme {
+  .dark {
+    /* surfaces */
+    --color-surface-button: var(--new-200);
+    --color-surface-button-text: var(--dark-800);
+    --color-surface-default: var(--dark-800);
+    --color-surface-alt: var(--dark-900);
+    --color-surface-icon: var(--dark-200);
+    --color-surface-text: var(--dark-100);
+    --color-surface-active: var(--dark-700);
+    --color-surface-border: var(--dark-1000);
+    --color-surface-primary: #1f1f1f;
+    --color-surface-secondary: #272727;
+    --color-surface-hover: var(--dark-700);
+    --color-text: #ffffff;
+    --color-accent-text: var(--color-accent-text-dark);
+    /* borders */
+    --color-border-primary: var(--dark-700);
+    --color-border-graphic: var(--dark-700);
+    /* graphics */
+    --color-graphics-background: var(--dark-900);
+    --color-graphics-skeleton-text: var(--dark-700);
+    --color-graphics-skeleton-text-bold: var(--dark-800);
+    --color-graphics-fill: var(--dark-800);
+    --color-graphics-alias-card: var(--dark-700);
+  }
+}
+
+/* Light mode color */
+:root {
+  --grey-50: #eff2f4;
+  --grey-100: #f8fafb;
+  --grey-200: #eff0f2;
+  --grey-300: #dcdfe5;
+  --grey-400: #d0d3d8;
+  --grey-900: #27272a;
+  --blue: #4d80f0;
+  --pink: #cf679e;
+  --red: #ff445d;
+  --orange: #d47f00;
+  --violet: #6b17d6;
+  --green: #0b8560;
+  --BW-black: #2b2d2d;
+  --BW-white: #ffffff;
+  --surface-graphic: #f0f5fc;
+  --graphic-50: #f8fafb;
+  --graphic-100: #f0f5fc;
+  --graphic-200: #dce5f6;
+  --graphic-300: #dbe1f0;
+  /* --color-accent: #4d80f0;
+  --color-background: #eff2f4;
+  --color-background-paper: #ffffff;
+  --color-text: #000000; */
+}
+
+/* Aliases used by the original components track the current surface tokens. */
+@theme inline {
+  --color-txt: var(--color-surface-text);
+  --color-txt-muted: var(--color-surface-text-muted);
+  --color-text-secondary: var(--color-surface-text-muted);
+  --color-surface-border-primary: var(--color-surface-border);
+  --color-primary: var(--color-accent);
+  --color-primary-contrastText: var(--color-accent-text);
+}
+
+@layer theme {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+}

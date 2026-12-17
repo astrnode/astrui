@@ -1,0 +1,35 @@
+# Dependencies, build output, and tool caches
+node_modules/
+.pnpm-store/
+dist/
+.turbo/
+.vite/
+coverage/
+*.tgz
+*.tsbuildinfo
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.direnv/
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+.agents
+.aws
+.codex
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+
+# Local editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
