@@ -4,8 +4,18 @@
   "type": "module",
   "description": "Reusable React UI components and design tokens.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astrnode/astrui.git",
+    "directory": "packages/astrui"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "files": [
     "dist",
+    "CHANGELOG.md",
     "README.md",
     "THIRD_PARTY_NOTICES.md"
   ],

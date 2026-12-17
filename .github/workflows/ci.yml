@@ -1,6 +1,12 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,3 +27,4 @@ jobs:
       - run: pnpm check-types
       - run: pnpm test
       - run: pnpm build
+      - run: node scripts/pack-release.mjs "$RUNNER_TEMP/astrui-ci"

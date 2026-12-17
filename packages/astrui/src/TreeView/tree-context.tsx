@@ -3,7 +3,8 @@ import { createContext } from "react";
 import {
   attachInstruction,
   extractInstruction,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/dist/cjs/tree-item.js";
+import type * as TreeHitbox from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
 import { DropIndicator } from "./DropIndicator.js";
 
 import type { TreeAction, TreeItem } from "./tree.js";
@@ -34,8 +35,8 @@ export const TreeContext = createContext<TreeContextValue>({
 
 export type DependencyContext = {
   DropIndicator: typeof DropIndicator;
-  attachInstruction: typeof attachInstruction;
-  extractInstruction: typeof extractInstruction;
+  attachInstruction: typeof TreeHitbox.attachInstruction;
+  extractInstruction: typeof TreeHitbox.extractInstruction;
 };
 
 export const DependencyContext = createContext<DependencyContext>({

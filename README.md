@@ -22,9 +22,29 @@ pnpm build
 
 ## Contribution workflow
 
-Collaborators open feature and fix pull requests against `develop`, the default branch. Release pull requests promote changes from `develop` to `main`. Start urgent production fixes from `main` and merge them back into `develop` after release.
+Collaborators open feature and fix pull requests against `develop`, the default branch. Add a changeset with `pnpm changeset` when a change affects the published library. CI runs type checks, tests, builds, and a smoke test against the packed npm package.
+
+For a release:
+
+1. Start from the latest `develop` and run `pnpm changeset version`. Review the version and changelog, then open a PR from `release/<version>` to `main`, using the version in `packages/astrui/package.json` for the branch name. For a production hotfix, start from `main`.
+2. Merge the release PR with a merge commit after `validate` and `release-source` pass. The [npm release workflow](.github/workflows/publish.yml) builds and checks a tarball from the merge commit. When trusted publishing is enabled, it publishes that tarball and records the version as a Git tag and GitHub Release.
+3. Open a PR from `main` back to `develop` to sync the release commit and consumed changesets. Use a merge commit to keep the branch history shared.
+
+### First npm release
+
+An npm maintainer for `@astrnode` publishes the first release with two-factor authentication. Download the `astrui-<commit SHA>` artifact from the successful npm release workflow on `main`. Extract it, sign in with `npm login`, and publish the verified tarball using its actual filename.
+
+```sh
+npm publish ./astrnode-astrui-0.1.2.tgz --access public
+```
+
+Run the npm release workflow from `main` with **Record a verified manual npm publish in GitHub** selected. It checks the registry integrity against the rebuilt tarball before recording the tag and GitHub Release.
+
+When the next version is ready to release, add a GitHub Actions trusted publisher in the npm package settings. Use organization `astrnode`, repository `astrui`, workflow filename `publish.yml`, and environment `npm`. Allow direct publishing and set the Actions repository variable `NPM_PUBLISH_ENABLED` to `true`. Complete the first trusted publish within two days of creating that connection.
 
 ## Using the library
+
+After the first npm release, install the package with `pnpm add @astrnode/astrui`.
 
 Build the package tarball from this workspace.
 
