@@ -1,15 +1,12 @@
-import {
-  type Instruction,
-  type ItemMode,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
-import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
+import type { Instruction, ItemMode } from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/combine.js";
 import {
   draggable,
   dropTargetForElements,
   monitorForElements,
-} from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { pointerOutsideOfPreview } from "@atlaskit/pragmatic-drag-and-drop/element/pointer-outside-of-preview";
-import { setCustomNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview";
+} from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/element/adapter.js";
+import { pointerOutsideOfPreview } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/element/pointer-outside-of-preview.js";
+import { setCustomNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/element/set-custom-native-drag-preview.js";
 import type { DragLocationHistory } from "@atlaskit/pragmatic-drag-and-drop/types";
 import {
   Fragment,

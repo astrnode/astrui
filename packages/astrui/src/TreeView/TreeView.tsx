@@ -10,13 +10,10 @@ import {
 import memoizeOne from "memoize-one";
 import invariant from "tiny-invariant";
 
-import {
-  type Instruction,
-  type ItemMode,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
+import type { Instruction, ItemMode } from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item";
 import * as liveRegion from "@atlaskit/pragmatic-drag-and-drop-live-region";
-import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
-import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/combine.js";
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/element/adapter.js";
 import { DefaultDragPreviewProps } from "./DefaultDragPreview.js";
 import { NodeRenderProps } from "./DefaultNodeRender.js";
 import { tree, TreeAction, type TreeItem as TreeItemType } from "./tree.js";

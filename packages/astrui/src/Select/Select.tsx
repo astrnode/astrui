@@ -3,11 +3,16 @@ import type {
   Props,
   SelectInstance,
 } from "react-select";
-import ReactCreatableSelect, {
+import CreatableEntry, {
   type CreatableProps,
 } from "react-select/creatable";
 import type { Ref } from "react";
 import { SelectComponents } from "./Components.js";
+
+// Native ESM exposes react-select's CommonJS entry as a default-export wrapper.
+const ReactCreatableSelect =
+  (CreatableEntry as typeof CreatableEntry & { default?: typeof CreatableEntry })
+    .default ?? CreatableEntry;
 
 function withSelectDefaults<
   Option,
