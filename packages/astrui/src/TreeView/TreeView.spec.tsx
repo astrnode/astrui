@@ -90,7 +90,8 @@ const ContextNode = (props: NodeRenderProps<object>) => {
       {context.getPathToItem(props.item.id).join("/")}|
       {context.getMoveTargets({ itemId: props.item.id }).map((node) => node.id).join(",")}|
       {context.getChildrenOfItem(props.item.id).map((node) => node.id).join(",")}|
-      {context.getChildrenOfItem("").map((node) => node.id).join(",")}
+      {context.getChildrenOfItem("").map((node) => node.id).join(",")}|
+      {context.getPathToItem("unknown").join("/")}
     </span>
   </div>;
 };
@@ -186,6 +187,12 @@ describe("TreeView", () => {
     act(() => vi.advanceTimersByTime(500));
     expect(onExpand).not.toHaveBeenCalled();
     act(() => target.onDrag!(over));
+    act(() => target.onDrag!(over));
+    const reorder = event(source, "projects", reorderAbove);
+    act(() => target.onDrag!({ ...reorder, self: reorder.location.current.dropTargets[0] } as typeof over));
+    act(() => vi.advanceTimersByTime(500));
+    expect(onExpand).not.toHaveBeenCalled();
+    act(() => target.onDrag!(over));
     act(() => vi.advanceTimersByTime(500));
     expect(onExpand).toHaveBeenCalledExactlyOnceWith(data[0]);
     const current = contextFromRow("projects");
@@ -272,5 +279,45 @@ describe("drag rendering", () => {
     expect(result.current.getPathToItem("outside")).toEqual([]);
     expect(result.current.getMoveTargets({ itemId: "outside" })).toEqual([]);
     expect(result.current.getChildrenOfItem("outside")).toEqual([]);
+    const element = document.createElement("button");
+    expect(result.current.dispatch({ type: "toggle", itemId: "outside" })).toBeUndefined();
+    expect(result.current.registerTreeItem({ itemId: "outside", element, actionMenuTrigger: element })).toBeUndefined();
+    expect(result.current.registerNodeItem({ itemId: "outside", element })).toBeUndefined();
   });
+});
+
+
+it("skips missing slots in source data and tolerates drops without a mounted preview node", () => {
+  const sparse = data.slice();
+  sparse.length = 3;
+  const onReorderBelow = vi.fn();
+  function TargetNode({ item }: NodeRenderProps<object>) {
+    const context = useContext(TreeContext);
+    return <span data-testid={`structure-${item.id}`}>
+      {context.getMoveTargets({ itemId: item.id }).map(({ id }) => id).join(",")}
+    </span>;
+  }
+  const { rerender } = render(
+    <DependencyContext.Provider value={dependency}>
+      <Tree data={sparse} onReorderBelow={onReorderBelow} NodeRender={TargetNode} />
+    </DependencyContext.Provider>,
+  );
+  expect(screen.getByTestId("structure-inbox")).toHaveTextContent("notes,draft");
+  rerender(<DependencyContext.Provider value={dependency}>
+    <Tree data={data} onReorderBelow={onReorderBelow} />
+  </DependencyContext.Provider>);
+  const monitor = [...adapter.monitors].find((registration) => !registration.onDrag && registration.onDrop)!;
+  act(() => monitor.onDrop!(event(contextFromRow("inbox"), "projects", reorderBelow)));
+  expect(onReorderBelow).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ itemId: "inbox", targetId: "projects" }));
+});
+
+
+it("keeps expanded items controlled by the caller when a custom row dispatches an action", () => {
+  function CustomNode({ item }: NodeRenderProps<object>) {
+    const { dispatch } = useContext(TreeContext);
+    return <button onClick={() => dispatch({ type: "toggle", itemId: item.id })}>{item.id}</button>;
+  }
+  render(<Tree data={data} expandedItems={[]} NodeRender={CustomNode} disableDnd />);
+  fireEvent.click(screen.getByRole("button", { name: "projects" }));
+  expect(screen.queryByRole("button", { name: "draft" })).not.toBeInTheDocument();
 });

@@ -82,10 +82,7 @@ export const ColorPicker = ({
     }
 
     setIsCustomOpen(false);
-    if (
-      customColorTouchedRef.current ||
-      draftColor !== originalCustomColorRef.current
-    ) {
+    if (customColorTouchedRef.current) {
       onChange({ name: CUSTOM_COLOR_NAME, hex: draftColor });
     }
   };

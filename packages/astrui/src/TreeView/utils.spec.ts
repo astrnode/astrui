@@ -97,3 +97,8 @@ describe("ranked trees", () => {
     expect(getNewChildOrder(roots, "z-root")).toBe(middle);
   });
 });
+
+it("orders equal ranks by ID even when the larger ID follows the smaller one", () => {
+  const nodes = [raw("a", null, middle), raw("z", null, middle)];
+  expect(lexoRank.sort(nodes, { orderField: "order" }).map(({ id }) => id)).toEqual(["a", "z"]);
+});

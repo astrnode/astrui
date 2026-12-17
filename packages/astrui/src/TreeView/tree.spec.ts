@@ -109,3 +109,9 @@ describe("tree structure and drag instructions", () => {
     }
   });
 });
+
+it("preserves the tree when an older caller supplies an unsupported action", () => {
+  const data = fixture();
+  const action = { type: "unsupported", itemId: "archive" } as unknown as TreeAction;
+  expect(apply(action, data)).toBe(data);
+});

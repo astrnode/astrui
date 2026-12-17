@@ -1,3 +1,4 @@
+import { getCoreRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { DataTable } from "../components/DataTable.js";
@@ -178,4 +179,24 @@ describe("DataTable", () => {
       expect(tbody?.children).toHaveLength(0);
     });
   });
+});
+
+it("renders a blank placeholder for a leaf at a shallower header level", () => {
+  type Entry = { name: string; amount: number; status: string };
+  const data: Entry[] = [{ name: "Receipt", amount: 2, status: "Paid" }];
+  const columns: ColumnDef<Entry>[] = [
+    { accessorKey: "name", header: "Name" },
+    { id: "details", header: "Details", columns: [
+      { accessorKey: "amount", header: "Amount" },
+      { accessorKey: "status", header: "Status" },
+    ] },
+  ];
+  function Example() {
+    const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+    return <DataTable table={Object.assign(table, { astruiOptions: { data, columns: [] } })} />;
+  }
+  render(<Example />);
+  expect(screen.getAllByRole("columnheader", { name: "Name" })).toHaveLength(1);
+  expect(screen.getByRole("columnheader", { name: "Details" })).toBeInTheDocument();
+  expect(screen.getByRole("cell", { name: "Receipt" })).toBeInTheDocument();
 });

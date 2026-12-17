@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { ColorPicker } from "./ColorPicker.js";
+import { Menu } from "../Menu/Menu.js";
 
 vi.mock("@uiw/react-color", () => ({
   Colorful: ({
@@ -163,4 +164,37 @@ describe("ColorPicker", () => {
       backgroundColor: "#ffffff",
     });
   });
+});
+
+it("closes an untouched custom picker without changing the stored color", () => {
+  const onChange = vi.fn();
+  render(<ColorPicker value="#123456" onChange={onChange} />);
+  const swatch = screen.getByTestId("custom-color-swatch");
+  fireEvent.click(swatch);
+  expect(screen.getByRole("dialog", { name: "Custom color picker" })).toBeInTheDocument();
+  fireEvent.click(swatch);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+it("dismisses a nested custom picker on the first Escape and keeps the parent menu open", () => {
+  const anchor = document.createElement("button");
+  document.body.append(anchor);
+  const onChange = vi.fn();
+  const onClose = vi.fn();
+  try {
+    render(<Menu anchorEl={anchor} open aria-label="Colors" onClose={onClose}>
+      <ColorPicker value="#123456" onChange={onChange} />
+    </Menu>);
+    fireEvent.click(screen.getByTestId("custom-color-swatch"));
+    fireEvent.click(screen.getByRole("button", { name: "Pick custom test color" }));
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "Custom color picker" }), { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("menu", { name: "Colors" })).toBeInTheDocument();
+    expect(screen.getByTestId("custom-color-swatch-fill")).toHaveStyle({ backgroundColor: "#123456" });
+    expect(onClose).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+  } finally {
+    anchor.remove();
+  }
 });

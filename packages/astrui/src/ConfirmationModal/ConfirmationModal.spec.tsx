@@ -90,3 +90,14 @@ it.each(["resolve", "reject"] as const)("ignores a stale action that %ss after t
   expect(screen.getByRole("button", { name: "Confirm" })).toBeEnabled();
   expect(onClose).not.toHaveBeenCalled();
 });
+
+it("uses one confirmation attempt even when the callback synchronously triggers another click", () => {
+  const onClose = vi.fn();
+  const onConfirm = vi.fn(() => {
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+  });
+  render(<ConfirmationModal open onClose={onClose} onConfirm={onConfirm}>Confirm this action</ConfirmationModal>);
+  fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+  expect(onConfirm).toHaveBeenCalledOnce();
+  expect(onClose).toHaveBeenCalledOnce();
+});

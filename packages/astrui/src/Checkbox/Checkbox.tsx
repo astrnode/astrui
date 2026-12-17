@@ -52,7 +52,7 @@ export function Checkbox({
   const mergedRef = useMergeRefs([element, ref]);
 
   useLayoutEffect(() => {
-    if (element.current) element.current.indeterminate = indeterminate;
+    element.current!.indeterminate = indeterminate;
   }, [indeterminate]);
 
   return (

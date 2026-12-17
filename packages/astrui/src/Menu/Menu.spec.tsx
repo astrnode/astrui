@@ -55,3 +55,16 @@ describe("Menu positioning", () => {
     expect(screen.queryByText("Closed")).not.toBeInTheDocument();
   });
 });
+
+it("fires a supplied transition-end callback for the rendered menu", () => {
+  const anchor = document.createElement("button");
+  document.body.append(anchor);
+  const onTransitionEnd = vi.fn();
+  try {
+    render(<Menu open anchorEl={anchor} onTransitionEnd={onTransitionEnd}>Action</Menu>);
+    fireEvent.transitionEnd(screen.getByRole("menu"));
+    expect(onTransitionEnd).toHaveBeenCalledOnce();
+  } finally {
+    anchor.remove();
+  }
+});

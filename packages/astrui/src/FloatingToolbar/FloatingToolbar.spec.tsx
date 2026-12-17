@@ -115,3 +115,13 @@ describe("FloatingToolbar", () => {
     expect(screen.getByRole("toolbar")).toHaveAttribute("data-toolbar-measuring", "true");
   });
 });
+
+it("handles an empty measured lane and a queued observer callback after unmount", () => {
+  const layout = mockLayout(240);
+  const { unmount } = render(<FloatingToolbar ariaLabel="Pruned tools" items={[]} />);
+  layout.resize(240);
+  expect(screen.queryByRole("button", { name: "More tools" })).not.toBeInTheDocument();
+  unmount();
+  layout.resize(240);
+  expect(screen.queryByRole("toolbar")).not.toBeInTheDocument();
+});

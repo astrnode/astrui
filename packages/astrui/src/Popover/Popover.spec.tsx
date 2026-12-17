@@ -117,3 +117,24 @@ describe("Popover", () => {
     );
   });
 });
+
+it("reports Escape from a child overlay without closing its parent", () => {
+  const onClose = vi.fn();
+  render(
+    <Popover anchorEl={document.body} aria-label="Parent" blockingBackdrop open>
+      <Popover anchorEl={document.body} aria-label="Child" onClose={onClose} open>Nested content</Popover>
+    </Popover>,
+  );
+  fireEvent.keyDown(screen.getByRole("dialog", { name: "Child" }), { key: "ArrowDown" });
+  expect(onClose).not.toHaveBeenCalled();
+  fireEvent.keyDown(screen.getByRole("dialog", { name: "Child" }), { key: "Escape" });
+  expect(onClose).toHaveBeenCalledWith(expect.any(Event), "escapeKeyDown");
+});
+
+it("ignores unrelated keys and handles outside clicks when there is no callback", () => {
+  render(<Popover open anchorEl={document.body} aria-label="Persistent">Content</Popover>);
+  const dialog = screen.getByRole("dialog", { name: "Persistent" });
+  fireEvent.keyDown(dialog, { key: "ArrowDown" });
+  fireEvent.pointerDown(document.body);
+  expect(dialog).toBeInTheDocument();
+});

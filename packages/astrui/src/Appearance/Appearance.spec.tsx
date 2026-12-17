@@ -85,3 +85,9 @@ describe("appearance preferences", () => {
     expect(restore).toBeDisabled();
   });
 });
+
+it("displays the system option for an unsupported saved theme", () => {
+  const saved = "obsolete" as Parameters<typeof ThemeSwitch>[0]["value"];
+  render(<ThemeSwitch value={saved} onChange={vi.fn()} />);
+  expect(screen.getByRole("button", { name: "Theme: System" })).toBeInTheDocument();
+});

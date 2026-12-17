@@ -65,3 +65,13 @@ describe("ImageCropDialog", () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 });
+
+it("keeps a synchronous save callback from starting a second save", async () => {
+  const onClose = vi.fn();
+  const onSave = vi.fn(() => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+  render(<ImageCropDialog open src="/photo.png" alt="Photo" aspect={1} onSave={() => { onSave(); }} onClose={onClose} />);
+  loadSource();
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Save" })); });
+  expect(onSave).toHaveBeenCalledOnce();
+  expect(onClose).toHaveBeenCalledOnce();
+});

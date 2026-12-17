@@ -136,3 +136,33 @@ describe("GalleryLightbox", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 });
+
+it("renders safely when opened empty and lets Escape dismiss a populated gallery", () => {
+  const close = vi.fn();
+  const { rerender } = render(<GalleryLightbox images={[]} onClose={close} />);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  rerender(<GalleryLightbox images={images.slice(0, 1)} onClose={close} />);
+  const galleryClose = screen.getByRole("button", { name: "Close gallery" });
+  galleryClose.focus();
+  fireEvent.keyDown(galleryClose, { key: "ArrowRight" });
+  expect(screen.getByTestId("gallery-lightbox-counter")).toHaveTextContent("1/1");
+  fireEvent.keyDown(screen.getByRole("button", { name: "Close gallery" }), { key: "Escape" });
+  expect(close).toHaveBeenCalledOnce();
+});
+
+
+it("can open when the existing focused element is SVG", () => {
+  const trigger = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  trigger.setAttribute("tabindex", "0");
+  document.body.append(trigger);
+  try {
+    trigger.focus();
+    expect(document.activeElement).toBe(trigger);
+    const { unmount } = render(<GalleryLightbox images={images} onClose={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Close gallery" })).toHaveFocus();
+    unmount();
+    expect(document.activeElement).toBe(document.body);
+  } finally {
+    trigger.remove();
+  }
+});

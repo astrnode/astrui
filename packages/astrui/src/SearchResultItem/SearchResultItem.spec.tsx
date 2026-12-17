@@ -10,3 +10,9 @@ it("highlights a match and trims context at both ends", () => {
   expect(screen.getByRole("button", { name: "Project" })).toHaveTextContent("Project");
   expect(screen.queryByText("Astrnode")).not.toBeInTheDocument();
 });
+
+it("shows the result location and category when supplied", () => {
+  render(<SearchResultItem title="Project" location="Workspace / Reports" category="Document" />);
+  expect(screen.getByRole("button", { name: /Project/ })).toHaveTextContent("Workspace / Reports");
+  expect(screen.getByText("Document")).toBeInTheDocument();
+});

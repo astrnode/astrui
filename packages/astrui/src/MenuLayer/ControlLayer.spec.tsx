@@ -77,3 +77,14 @@ describe("menu layer with an exposed input", () => {
     expect(dialog).toHaveFocus();
   });
 });
+
+it("leaves padding alone without a scrollbar and measures the control without ResizeObserver", () => {
+  vi.stubGlobal("ResizeObserver", undefined);
+  vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(window.innerWidth);
+  const { unmount } = render(<ControlledLayer onDismiss={vi.fn()} />);
+  fireEvent.click(screen.getByRole("button", { name: "Open search" }));
+  expect(screen.getAllByTestId("menu-layer-backdrop")).toHaveLength(4);
+  expect(document.body.style.paddingRight).toBe("");
+  unmount();
+  expect(document.body.style.overflow).toBe("");
+});
