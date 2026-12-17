@@ -38,6 +38,8 @@ Run `pnpm test -- --coverage` to generate the library coverage report at `packag
 
 Collaborators open feature and fix pull requests against `develop`, the default branch. Add a changeset with `pnpm changeset` when a change affects the published library. CI runs type checks, tests, builds, and a smoke test against the packed npm package.
 
+Dependabot can automatically merge single-package patch updates to `@testing-library/jest-dom`, `@testing-library/react`, and `@types/node` after all checks pass.
+
 For a release:
 
 1. Start from the latest `develop` and run `pnpm changeset version`. Review the version and changelog, then open a PR from `release/<version>` to `main`, using the version in `packages/astrui/package.json` for the branch name. For a production hotfix, start from `main`.

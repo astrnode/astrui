@@ -24,6 +24,10 @@ updates:
         update-types: ["minor", "patch"]
       development:
         dependency-type: "development"
+        exclude-patterns:
+          - "@testing-library/jest-dom"
+          - "@testing-library/react"
+          - "@types/node"
         update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
