@@ -419,8 +419,5 @@ export const getNewChildOrder = (
 // };
 
 export const sortMultipleTreesNodes = (trees: TreeItem[]): TreeItem[] => {
-  // sort the root nodes
-  trees = lexoRank.sort(trees, { orderField: "order" });
-  // sort the children nodes
-  return trees.map((tree) => sortTreeNodes(tree));
+  return sortTreeNodes(trees);
 };
