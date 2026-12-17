@@ -149,126 +149,11 @@ export const getPathToItem = <T extends object>({
 };
 
 /**
- *
- * OTHER UTILS
- */
-
-/**
- * get projection is a function to calculate the new depth of a dragged item.
- * it's used to figure out of the dragged item will be a child or a sibling depending on the drag X offset
- * @param items
- * @param activeId
- * @param overId
- * @param dragOffset
- * @param indentationWidth
- * @returns
- */
-// export function getProjection(
-//   items: FlattenedItem[],
-//   activeId: UniqueIdentifier,
-//   overId: UniqueIdentifier,
-//   dragOffset: number,
-//   indentationWidth: number
-// ) {
-//   const overItemIndex = items.findIndex(({ id }) => id === overId);
-//   const activeItemIndex = items.findIndex(({ id }) => id === activeId);
-//   const activeItem = items[activeItemIndex];
-//   if (!activeItem) throw new Error('activeItem not found');
-//   const newItems = arrayMove(items, activeItemIndex, overItemIndex);
-//   const previousItem = newItems[overItemIndex - 1];
-//   const nextItem = newItems[overItemIndex + 1];
-//   const dragDepth = getDragDepth(dragOffset, indentationWidth);
-//   const projectedDepth = activeItem.depth + dragDepth;
-//   const maxDepth = getMaxDepth({
-//     previousItem,
-//   });
-//   const minDepth = getMinDepth({ nextItem });
-//   //   const order = getNewLexoRank({ previousItem, nextItem });
-//   let depth = projectedDepth;
-
-//   if (projectedDepth >= maxDepth) {
-//     depth = maxDepth;
-//   } else if (projectedDepth < minDepth) {
-//     depth = minDepth;
-//   }
-
-//   return {
-//     depth,
-//     maxDepth,
-//     minDepth,
-//     parentId: getParentId(),
-//   };
-
-//   function getParentId() {
-//     if (depth === 0 || !previousItem) {
-//       return null;
-//     }
-
-//     if (depth === previousItem.depth) {
-//       return previousItem.parentId;
-//     }
-
-//     if (depth > previousItem.depth) {
-//       return previousItem.id;
-//     }
-
-//     const newParent = newItems
-//       .slice(0, overItemIndex)
-//       .reverse()
-//       .find((item) => item.depth === depth)?.parentId;
-
-//     return newParent ?? null;
-//   }
-// }
-
-function getDragDepth(offset: number, indentationWidth: number) {
-  return Math.round(offset / indentationWidth);
-}
-
-function getMaxDepth({ previousItem }: { previousItem?: FlattenedItem }) {
-  if (previousItem) {
-    return previousItem.depth + 1;
-  }
-
-  return 0;
-}
-
-function getMinDepth({ nextItem }: { nextItem?: FlattenedItem }) {
-  if (nextItem) {
-    return nextItem.depth;
-  }
-
-  return 0;
-}
-/**
- * Workaround types for building, need to define them later.
+ * Legacy utility types retained for the flat-tree API.
  */
 type TreeItem = any;
 type FlattenedItem = any;
 type BaseTreeItem = any;
-
-function getNewLexoRank({
-  previousItem,
-  nextItem,
-}: {
-  previousItem?: TreeItem;
-  nextItem?: TreeItem;
-}): string {
-  if (previousItem && nextItem) {
-    return lexoRank.between(previousItem.order, nextItem.order);
-    // if there is no previous item, then the new item will be the first item
-  } else if (!previousItem && nextItem) {
-    return lexoRank.previous(nextItem.order);
-  }
-  // if there is no next item, then the new item will be the last item
-  else if (previousItem && !nextItem) {
-    return lexoRank.next(previousItem.order);
-  } else {
-    throw Error(
-      "Neither Previous not Next Items were provided, this should not happen",
-    );
-  }
-}
 
 export function buildTree(
   RawTreeItems: BaseTreeItem[],
@@ -402,12 +287,8 @@ export const getNewChildOrder = (
   nodes: TreeItem[],
   parentId: string,
 ): string => {
-  const children = getChildrenNodes(nodes, parentId);
-  if (children.length === 0) return lexoRank.init();
-
-  const lastChild = children[children.length - 1];
-  if (!lastChild) return lexoRank.init();
-  return lexoRank.next(lastChild.order);
+  const lastChild = getChildrenNodes(nodes, parentId).at(-1);
+  return lastChild ? lexoRank.next(lastChild.order) : lexoRank.init();
 };
 
 // export const sortTreeNodes = (node: TreeItem): TreeItem => {

@@ -64,3 +64,24 @@ it("renders a textarea for multiline editing", () => {
   expect(field).toHaveAttribute("rows", "3");
   expect(field).toHaveAttribute("name", "notes");
 });
+
+it("renders adornments with optional full width", () => {
+  const { rerender } = render(<Input aria-label="Price" startAdornment="$" endAdornment="USD" fullWidth />);
+  const input = screen.getByRole("textbox", { name: "Price" });
+  expect(input.parentElement).toHaveClass("w-full");
+  expect(input.parentElement).toHaveTextContent("$USD");
+  rerender(<Input aria-label="Price" endAdornment="USD" />);
+  expect(screen.getByRole("textbox", { name: "Price" }).parentElement).not.toHaveClass("w-full");
+});
+
+it("honors fixed textarea rows and optional content height limits", () => {
+  const { rerender } = render(<Input multiline rows={4} aria-label="Notes" />);
+  const textarea = screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Notes" });
+  expect(textarea.rows).toBe(4);
+  expect(textarea.style.minHeight).toBe("");
+  expect(textarea.style.maxHeight).toBe("");
+  rerender(<Input multiline minRows={2} maxRows={5} aria-label="Notes" />);
+  expect(textarea.rows).toBe(2);
+  expect(textarea.style.minHeight).toBe("2lh");
+  expect(textarea.style.maxHeight).toBe("5lh");
+});

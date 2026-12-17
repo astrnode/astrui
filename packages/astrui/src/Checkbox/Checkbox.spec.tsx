@@ -36,3 +36,14 @@ it("updates the native indeterminate property when the prop changes", () => {
   expect(control).toBeChecked();
   expect(control).toBeDisabled();
 });
+
+it("marks a required label and sizes compact and large controls", () => {
+  const { rerender } = render(<Checkbox size="small" required label="Accept terms" />);
+  const input = screen.getByRole("checkbox", { name: /Accept terms/ });
+  expect(input).toBeRequired();
+  expect(screen.getByText("*")).toBeInTheDocument();
+  expect(input.parentElement).toHaveClass("size-4");
+  rerender(<Checkbox size="large" required aria-label="Accept terms" />);
+  expect(screen.queryByText("*")).not.toBeInTheDocument();
+  expect(input.parentElement).toHaveClass("size-6");
+});

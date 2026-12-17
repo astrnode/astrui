@@ -2,11 +2,12 @@ import type { Instruction } from "@atlaskit/pragmatic-drag-and-drop-hitbox/tree-
 import type {
   draggable, dropTargetForElements, monitorForElements,
 } from "@atlaskit/pragmatic-drag-and-drop/dist/cjs/entry-point/element/adapter.js";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { useContext, useLayoutEffect, useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DefaultNodeRender, type NodeRenderProps } from "./DefaultNodeRender.js";
 import { Tree } from "./TreeView.js";
+import { DropIndicator } from "./DropIndicator.js";
 import { DependencyContext, TreeContext } from "./tree-context.js";
 
 type Drag = Parameters<typeof draggable>[0];
@@ -231,5 +232,45 @@ describe("TreeView", () => {
       if (monitor.onDrag) act(() => monitor.onDrop!(event(source, "draft", blocked)));
     }
     expect(screen.getByTestId("node-projects")).toHaveAttribute("data-state", "idle");
+  });
+});
+
+describe("drag rendering", () => {
+  it("renders and cleans up the native drag preview", () => {
+    render(<Tree data={data} />);
+    const row = screen.getByTestId("tree-item-inbox");
+    const drag = adapter.drags.get(row)!;
+    const start = event(contextFromRow("inbox"));
+    act(() => drag.onGenerateDragPreview!({ ...start, nativeSetDragImage: null }));
+    expect(adapter.renderPreview).toHaveBeenCalledOnce();
+    const preview = document.createElement("div");
+    document.body.append(preview);
+    const renderPreview = adapter.renderPreview.mock.calls[0][0].render;
+    let cleanup!: () => void;
+    act(() => { cleanup = renderPreview({ container: preview }); });
+    expect(preview).toHaveTextContent("inbox");
+    act(() => cleanup());
+    expect(preview).toBeEmptyDOMElement();
+    preview.remove();
+  });
+
+  it("styles blocked, reorder, child, and reparent indicators", () => {
+    const { rerender, container } = render(<DropIndicator instruction={blocked} />);
+    const indicator = container.firstElementChild;
+    expect(indicator).toHaveClass("border-orange-500", "border-b-2");
+    rerender(<DropIndicator instruction={reorderAbove} />);
+    expect(indicator).toHaveClass("border-accent", "border-t-2");
+    expect(indicator).toHaveStyle({ insetInlineStart: "16px" });
+    rerender(<DropIndicator instruction={makeChild} />);
+    expect(indicator).toHaveClass("border-2", "rounded");
+    rerender(<DropIndicator instruction={reparent} />);
+    expect(parseFloat((indicator as HTMLElement).style.insetInlineStart)).toBe(0);
+  });
+
+  it("supplies an empty tree context outside a tree", () => {
+    const { result } = renderHook(() => useContext(TreeContext));
+    expect(result.current.getPathToItem("outside")).toEqual([]);
+    expect(result.current.getMoveTargets({ itemId: "outside" })).toEqual([]);
+    expect(result.current.getChildrenOfItem("outside")).toEqual([]);
   });
 });

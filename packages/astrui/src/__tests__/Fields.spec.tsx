@@ -142,6 +142,7 @@ describe("input workflows", () => {
     const onClose = vi.fn();
     try {
       render(<LinkEditorPopover anchorEl={anchorEl} value={{ text: "  Contact ", href: "mailto:someone@example.com" }} onApply={onApply} onRemove={onRemove} onClose={onClose} applyLabel="Save" />);
+      fireEvent.change(screen.getByRole("textbox", { name: "Link text" }), { target: { value: " Contact " } });
       fireEvent.click(screen.getByRole("button", { name: "Save" }));
       expect(onApply).toHaveBeenCalledExactlyOnceWith({ text: "Contact", href: "mailto:someone@example.com" });
       fireEvent.click(screen.getByRole("button", { name: "Remove link" }));

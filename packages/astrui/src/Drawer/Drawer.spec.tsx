@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { useState } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createDrawerStore, Drawer, useDrawer } from "./index.js";
@@ -148,4 +148,15 @@ describe("createDrawerStore", () => {
       hidden: false,
     });
   });
+});
+
+it("keeps a left overlay aligned and rejects consumers without a drawer", () => {
+  expect(() => renderHook(useDrawer)).toThrow("within a Drawer");
+  const { rerender } = render(<Drawer mode="overlay" side="left" data-testid="drawer">Tools</Drawer>);
+  const drawer = screen.getByTestId("drawer");
+  expect(drawer).toHaveClass("left-0");
+  rerender(<Drawer mode="overlay" side="left" expanded={false} data-testid="drawer">Tools</Drawer>);
+  expect(drawer).toHaveClass("w-[48px]");
+  rerender(<Drawer side="right" data-testid="drawer">Tools</Drawer>);
+  expect(drawer).toHaveClass("order-last");
 });
