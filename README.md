@@ -42,6 +42,23 @@ Run the npm release workflow from `main` with **Record a verified manual npm pub
 
 When the next version is ready to release, add a GitHub Actions trusted publisher in the npm package settings. Use organization `astrnode`, repository `astrui`, workflow filename `publish.yml`, and environment `npm`. Allow direct publishing and set the Actions repository variable `NPM_PUBLISH_ENABLED` to `true`. Complete the first trusted publish within two days of creating that connection.
 
+## Preview container
+
+Pull and run the published catalog on port 8080.
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/astrnode/astrui-preview:latest
+```
+
+Build from the repository root to test a local change.
+
+```sh
+docker build -f apps/ui-preview/Dockerfile -t astrui-preview .
+bash scripts/smoke-preview-image.sh astrui-preview
+```
+
+The [UI preview image workflow](.github/workflows/ui-preview-image.yml) builds and tests a Linux AMD64 image. On `develop`, it pushes the tested image to GitHub Container Registry with a `sha-<commit SHA>` tag and updates `latest` when that commit is still the branch tip. The workflow uses GitHub's built-in token to publish. Set the package visibility to **Public** in GitHub after the first push so anyone can pull the image.
+
 ## Using the library
 
 After the first npm release, install the package with `pnpm add @astrnode/astrui`.

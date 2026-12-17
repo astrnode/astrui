@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { compareReleaseVersions } from "./release-version.mjs";
 
 const { version, name } = JSON.parse(readFileSync("packages/astrui/package.json", "utf8"));
@@ -27,21 +28,37 @@ if (tagLines.length) {
   assert.equal(tagLines.at(-1).split("\t")[0], commit, `${tag} already points to another commit.`);
 }
 
-const response = await fetch(new URL(encodeURIComponent(name), registry), {
-  signal: AbortSignal.timeout(15_000),
-});
-assert(response.ok, `npm registry returned ${response.status}. Complete the first publish manually.`);
-const published = await response.json();
-const current = published.versions?.[version];
-if (current) {
-  assert.equal(current.dist?.integrity, integrity, `npm already has different bytes for ${name}@${version}.`);
-  console.log(`${name}@${version} is already on npm with the expected integrity.`);
-} else {
-  assert.notEqual(RECORD_ONLY, "true", `Publish the verified ${name}@${version} tarball manually first.`);
-  const latest = published["dist-tags"]?.latest;
-  assert(!latest || compareReleaseVersions(version, latest) > 0, `Release ${version} cannot replace latest (${latest}).`);
-  execFileSync("npm", ["publish", archive, "--access", "public", "--registry", registry], { stdio: "inherit" });
+async function registryVersion(selector) {
+  const response = await fetch(new URL(`${encodeURIComponent(name)}/${selector}`, registry), {
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (response.status === 404) return undefined;
+  assert(response.ok, `npm registry returned ${response.status} for ${name}@${selector}.`);
+  const metadata = await response.json();
+  assert.equal(metadata.name, name);
+  if (selector !== "latest") assert.equal(metadata.version, selector);
+  return metadata;
 }
+
+let published = await registryVersion(version);
+if (!published && RECORD_ONLY !== "true") {
+  const latest = await registryVersion("latest");
+  assert(latest, "Complete the first npm publish manually before enabling trusted publishing.");
+  if (latest.version === version) {
+    published = latest;
+  } else {
+    assert(compareReleaseVersions(version, latest.version) > 0, `Release ${version} cannot replace latest (${latest.version}).`);
+    execFileSync("npm", ["publish", archive, "--access", "public", "--registry", registry], { stdio: "inherit" });
+  }
+}
+
+for (let attempt = 0; !published && attempt < 8; attempt++) {
+  if (attempt > 0) await delay(10_000);
+  published = await registryVersion(version);
+}
+assert(published, `npm has not made ${name}@${version} available yet. Rerun the release job after it appears.`);
+assert.equal(published.dist?.integrity, integrity, `npm has different bytes for ${name}@${version}.`);
+console.log(`Verified ${name}@${version} against the tested tarball.`);
 
 if (!tagLines.length) {
   execFileSync("gh", ["api", "--method", "POST", `repos/${repository}/git/refs`, "-f", `ref=${tagRef}`, "-f", `sha=${commit}`], {
