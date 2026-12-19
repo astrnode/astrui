@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "ports": {
+    "leaseNamespace": "astrui",
+    "base": 10000,
+    "blockSize": 10,
+    "services": {
+      "preview": 0
+    }
+  },
+  "environment": {
+    "files": [
+      {
+        "path": ".env.local",
+        "create": true,
+        "set": {
+          "VITE_PORT": "{{ports.preview}}"
+        }
+      }
+    ]
+  },
+  "setup": {
+    "commands": [
+      {
+        "command": "pnpm",
+        "args": ["install", "--frozen-lockfile"]
+      }
+    ]
+  }
+}
