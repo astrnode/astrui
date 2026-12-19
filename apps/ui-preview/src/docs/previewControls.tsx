@@ -98,10 +98,12 @@ export function DemoAction({
       "onConfirm",
       "onDismiss",
       "onFiles",
+      "onBrowse",
       "onInsert",
       "onOpen",
       "onRetry",
       "onSelect",
+      "onSegmentClick",
     ].includes(event)
   ) {
     throw new Error("Use a supported demo action.");

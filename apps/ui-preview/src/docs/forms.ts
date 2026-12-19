@@ -215,6 +215,13 @@ export const forms = [
 </DemoAction>`,
       ),
       example(
+        "custom-picker",
+        "Custom browse action",
+        `<DemoAction event="onBrowse" message="Custom picker opened.">
+  <FileDropzone accept=".png" onFiles={choose}>Select an image or drop a file</FileDropzone>
+</DemoAction>`,
+      ),
+      example(
         "disabled",
         "Disabled upload",
         `<FileDropzone disabled onFiles={choose} />`,

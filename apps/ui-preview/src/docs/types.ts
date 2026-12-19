@@ -14,6 +14,7 @@ export type ComponentDoc = {
   description: string;
   examples: readonly ComponentExample[];
   aliases?: readonly string[];
+  isNew?: boolean;
 };
 
 export type AppearanceProps = {
