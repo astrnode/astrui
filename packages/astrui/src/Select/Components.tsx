@@ -90,8 +90,14 @@ const Option = <
   const { data, innerRef, innerProps } = props;
 
   return (
-    // override for the time being, react select expect a div and I am usng a button
-    <MenuItem compact ref={innerRef as any} {...(innerProps as any)}>
+    <MenuItem
+      compact
+      ref={innerRef as any}
+      {...(innerProps as any)}
+      disabled={props.isDisabled}
+      aria-disabled={props.isDisabled || undefined}
+      selected={props.isSelected || props.isFocused}
+    >
       {(data as any).label}
     </MenuItem>
   );

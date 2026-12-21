@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { Button } from "../Button/index.js";
 import { cn } from "../internal/cn.js";
 
 export type FileDropzoneProps = {
@@ -7,6 +8,9 @@ export type FileDropzoneProps = {
   multiple?: boolean;
   disabled?: boolean;
   children?: ReactNode;
+  onBrowse?: () => void;
+  onRejected?: (files: File[]) => void;
+  dragging?: boolean;
 };
 
 export function FileDropzone({
@@ -14,6 +18,9 @@ export function FileDropzone({
   accept,
   multiple,
   disabled,
+  onBrowse,
+  onRejected,
+  dragging: externalDragging,
   children = "Choose files or drop them here",
 }: FileDropzoneProps) {
   const id = useId();
@@ -38,6 +45,7 @@ export function FileDropzone({
         }),
     );
     if (files.length) onFiles(multiple ? files : files.slice(0, 1));
+    else onRejected?.(Array.from(list));
   };
 
   return (
@@ -56,28 +64,41 @@ export function FileDropzone({
       }}
       className={cn(
         "relative rounded-md border border-dashed border-surface-border bg-surface-alt",
-        dragging && "border-accent bg-accent/10",
+        (dragging || externalDragging) && "border-accent bg-accent/10",
         disabled && "opacity-50",
       )}
     >
-      <input
-        id={id}
-        type="file"
-        className="peer sr-only"
-        accept={accept}
-        multiple={multiple}
-        disabled={disabled}
-        onChange={(event) => {
-          selectFiles(event.currentTarget.files);
-          event.currentTarget.value = "";
-        }}
-      />
-      <label
-        htmlFor={id}
-        className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-md p-3 text-center text-sm peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-disabled:cursor-not-allowed"
-      >
-        {children ?? "Choose files or drop them here"}
-      </label>
+      {onBrowse ? (
+        <Button
+          variant="text"
+          className="min-h-28 w-full flex-col gap-2 p-3 text-center"
+          disabled={disabled}
+          onClick={onBrowse}
+        >
+          {children}
+        </Button>
+      ) : (
+        <>
+          <input
+            id={id}
+            type="file"
+            className="peer sr-only"
+            accept={accept}
+            multiple={multiple}
+            disabled={disabled}
+            onChange={(event) => {
+              selectFiles(event.currentTarget.files);
+              event.currentTarget.value = "";
+            }}
+          />
+          <label
+            htmlFor={id}
+            className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-md p-3 text-center text-sm peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-disabled:cursor-not-allowed"
+          >
+            {children ?? "Choose files or drop them here"}
+          </label>
+        </>
+      )}
     </div>
   );
 }

@@ -97,3 +97,17 @@ it("allows consumers to use the built-in value container with library styles", a
   await waitFor(() => expect(screen.getByText("Alpha")).toHaveClass("overflow-hidden"));
   expect(screen.getByText("Alpha").parentElement).toHaveClass("overflow-hidden");
 });
+
+it("visibly disables unavailable options and prevents their selection", () => {
+  const onChange = vi.fn();
+  const options = [
+    { label: "Available", value: "available" },
+    { label: "Unavailable", value: "unavailable", isDisabled: true },
+  ];
+  render(<Select options={options} menuIsOpen onChange={onChange} />);
+  const option = screen.getByRole("option", { name: "Unavailable" });
+  expect(option).toBeDisabled();
+  expect(option).toHaveAttribute("aria-disabled", "true");
+  fireEvent.click(option);
+  expect(onChange).not.toHaveBeenCalled();
+});

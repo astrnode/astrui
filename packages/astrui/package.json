@@ -256,6 +256,10 @@
     "./VerificationCodeForm": {
       "types": "./dist/VerificationCodeForm/index.d.ts",
       "default": "./dist/VerificationCodeForm/index.js"
+    },
+    "./Slider": {
+      "types": "./dist/Slider/index.d.ts",
+      "default": "./dist/Slider/index.js"
     }
   },
   "scripts": {

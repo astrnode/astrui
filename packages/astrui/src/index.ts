@@ -226,3 +226,5 @@ export { UsageMeter } from "./UsageMeter/index.js";
 export type { UsageMeterProps } from "./UsageMeter/index.js";
 export { VerificationCodeForm } from "./VerificationCodeForm/index.js";
 export type { VerificationCodeFormProps } from "./VerificationCodeForm/index.js";
+export { Slider } from "./Slider/index.js";
+export type { SliderProps } from "./Slider/index.js";
