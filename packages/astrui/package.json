@@ -257,25 +257,9 @@
       "types": "./dist/VerificationCodeForm/index.d.ts",
       "default": "./dist/VerificationCodeForm/index.js"
     },
-    "./Panel": {
-      "types": "./dist/Panel/index.d.ts",
-      "default": "./dist/Panel/index.js"
-    },
     "./Slider": {
       "types": "./dist/Slider/index.d.ts",
       "default": "./dist/Slider/index.js"
-    },
-    "./Disclosure": {
-      "types": "./dist/Disclosure/index.d.ts",
-      "default": "./dist/Disclosure/index.js"
-    },
-    "./TransparencyPreview": {
-      "types": "./dist/TransparencyPreview/index.d.ts",
-      "default": "./dist/TransparencyPreview/index.js"
-    },
-    "./TimelineTrack": {
-      "types": "./dist/TimelineTrack/index.d.ts",
-      "default": "./dist/TimelineTrack/index.js"
     }
   },
   "scripts": {

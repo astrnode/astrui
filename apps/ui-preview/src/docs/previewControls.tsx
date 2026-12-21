@@ -103,7 +103,6 @@ export function DemoAction({
       "onOpen",
       "onRetry",
       "onSelect",
-      "onSegmentClick",
     ].includes(event)
   ) {
     throw new Error("Use a supported demo action.");
