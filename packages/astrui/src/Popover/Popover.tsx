@@ -67,10 +67,8 @@ export const Popover = ({
   const { context, floatingStyles, refs } = useFloating({
     strategy: isLayered ? "fixed" : "absolute",
     middleware: middleware ?? [offset(8), flip(), shift({ padding: 8 })],
-    onOpenChange: (nextOpen, event) => {
-      if (nextOpen || !onClose) return;
-      onClose(event ?? new Event("outsidePress"), "outsidePress");
-    },
+    // useDismiss supplies the pointer event when an outside press closes the popover.
+    onOpenChange: (_nextOpen, event) => onClose?.(event!, "outsidePress"),
     open,
     placement,
     whileElementsMounted: autoUpdate,

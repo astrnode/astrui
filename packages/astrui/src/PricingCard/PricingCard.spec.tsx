@@ -30,3 +30,11 @@ describe("PricingCard", () => {
     ).toBeInTheDocument();
   });
 });
+
+it("shows a minimal emphasized plan without optional content", () => {
+  render(<PricingCard title="Trial" description="Try it out" price="$0" priceSuffix="/ month" features={[]} emphasized />);
+  expect(screen.getByRole("heading", { name: "Trial" })).toBeInTheDocument();
+  expect(screen.getByText("$0")).toBeInTheDocument();
+  expect(screen.getByRole("list", { name: "Trial features" })).toBeEmptyDOMElement();
+  expect(screen.getByRole("article")).toHaveClass("border-accent");
+});

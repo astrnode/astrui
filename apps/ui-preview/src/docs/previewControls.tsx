@@ -98,6 +98,7 @@ export function DemoAction({
       "onConfirm",
       "onDismiss",
       "onFiles",
+      "onBrowse",
       "onInsert",
       "onOpen",
       "onRetry",

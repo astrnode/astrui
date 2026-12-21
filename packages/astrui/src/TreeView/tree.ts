@@ -314,7 +314,7 @@ const dataReducer = <T extends object>(
 
     const remaining = tree.remove(data, item.id);
     const siblings = action.targetId
-      ? (tree.find(remaining, action.targetId)?.children ?? [])
+      ? tree.find(remaining, action.targetId)!.children
       : remaining;
     if (!siblings.length)
       return action.targetId

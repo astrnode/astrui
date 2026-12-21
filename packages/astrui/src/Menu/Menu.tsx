@@ -27,7 +27,6 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
-  type TransitionEventHandler,
 } from "react";
 import { cn } from "../internal/cn.js";
 
@@ -157,15 +156,12 @@ export const Menu = (props: MenuProps) => {
     viewportPadding,
     className,
     style,
+    onTransitionEnd,
     ...rest
   } = props;
   const resolvedDisableAutoFocusItem = disableAutoFocusItem ?? true;
   const [lastAnchorEl, setLastAnchorEl] = useState<HTMLElement | null>(null);
   const [frozenPosition, setFrozenPosition] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
-  const [lastPosition, setLastPosition] = useState<{
     x: number;
     y: number;
   } | null>(null);
@@ -214,15 +210,6 @@ export const Menu = (props: MenuProps) => {
     placement,
     strategy: viewportPadding === undefined ? "absolute" : "fixed",
     whileElementsMounted: autoUpdate,
-    onOpenChange: (nextOpen, event) => {
-      if (nextOpen || !onClose) return;
-      const isEscapeKey =
-        !!event &&
-        "key" in event &&
-        (event as { key: string }).key === "Escape";
-      const closeReason = isEscapeKey ? "escapeKeyDown" : "backdropClick";
-      onClose(event ?? new Event("dismiss"), closeReason);
-    },
     middleware: [
       offset(({ rects, placement: nextPlacement }) => {
         const isVertical =
@@ -294,19 +281,11 @@ export const Menu = (props: MenuProps) => {
       return;
     }
     if (transitionStatus.status === "close") {
-      setFrozenPosition(
-        lastPosition ?? (x != null && y != null ? { x, y } : null),
-      );
+      setFrozenPosition((position) => position ?? { x, y });
     }
-  }, [transitionStatus, lastPosition, x, y]);
+  }, [transitionStatus, x, y]);
 
-  useEffect(() => {
-    if (x == null || y == null) return;
-    setLastPosition({ x, y });
-  }, [x, y]);
-
-  const effectivePosition =
-    frozenPosition ?? (x != null && y != null ? { x, y } : lastPosition);
+  const effectivePosition = frozenPosition ?? { x, y };
 
   useEffect(() => {
     refs.setReference(activeAnchorEl);
@@ -327,9 +306,7 @@ export const Menu = (props: MenuProps) => {
 
   const { transform: transitionTransform, ...transitionStyleRest } =
     transitionStyles;
-  const translateTransform = effectivePosition
-    ? `translate(${effectivePosition.x}px, ${effectivePosition.y}px)`
-    : "";
+  const translateTransform = `translate(${effectivePosition.x}px, ${effectivePosition.y}px)`;
   const composedTransform = [translateTransform, transitionTransform]
     .filter(Boolean)
     .join(" ");
@@ -348,17 +325,12 @@ export const Menu = (props: MenuProps) => {
       left: 0,
       top: 0,
       ...transitionStyleRest,
-      transform: composedTransform || undefined,
+      transform: composedTransform,
       transformOrigin: `${axisToCssValue(
         resolvedTransformOrigin.horizontal,
       )} ${axisToCssValue(resolvedTransformOrigin.vertical)}`,
     },
   });
-
-  const transitionHandler: TransitionEventHandler<HTMLDivElement> | undefined =
-    typeof floatingProps.onTransitionEnd === "function"
-      ? (floatingProps.onTransitionEnd as TransitionEventHandler<HTMLDivElement>)
-      : undefined;
 
   return (
     <MenuLayerProvider layer={layer}>
@@ -370,7 +342,7 @@ export const Menu = (props: MenuProps) => {
             ref={mergedFloatingRef}
             data-state={open ? "open" : "closed"}
             tabIndex={resolvedDisableAutoFocusItem ? -1 : 0}
-            onTransitionEnd={transitionHandler}
+            onTransitionEnd={onTransitionEnd}
           >
             <div
               className={cn("min-w-56 bg-surface-default p-2 text-txt", listClassName)}

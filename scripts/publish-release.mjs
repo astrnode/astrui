@@ -52,11 +52,12 @@ if (!published && RECORD_ONLY !== "true") {
   }
 }
 
-for (let attempt = 0; !published && attempt < 8; attempt++) {
-  if (attempt > 0) await delay(10_000);
+const registryDeadline = Date.now() + 10 * 60_000;
+while (!published && Date.now() < registryDeadline) {
   published = await registryVersion(version);
+  if (!published) await delay(15_000);
 }
-assert(published, `npm has not made ${name}@${version} available yet. Rerun the release job after it appears.`);
+assert(published, `npm has not made ${name}@${version} available yet. Run the release workflow in record-only mode after it appears.`);
 assert.equal(published.dist?.integrity, integrity, `npm has different bytes for ${name}@${version}.`);
 console.log(`Verified ${name}@${version} against the tested tarball.`);
 

@@ -220,3 +220,12 @@ describe("modal menu layers", () => {
     );
   });
 });
+
+it("does not let a background layer dismiss when its backdrop receives a click", async () => {
+  const dismiss = vi.fn();
+  render(<Fixture onDismiss={dismiss} />);
+  await openChild();
+  fireEvent.click(screen.getAllByTestId("menu-layer-backdrop")[0]);
+  expect(dismiss).not.toHaveBeenCalled();
+  expect(screen.getByTestId("child-menu")).toBeVisible();
+});

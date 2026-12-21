@@ -10,7 +10,7 @@
       "outputs": []
     },
     "test": {
-      "outputs": []
+      "outputs": ["coverage/**"]
     },
     "dev": {
       "cache": false,

@@ -1,4 +1,5 @@
 import { useState, type MouseEventHandler } from "react";
+import { BetaChip } from "@astrnode/astrui/BetaChip";
 import { Button } from "@astrnode/astrui/Button";
 import { SearchField } from "@astrnode/astrui/SearchField";
 import { catalog, componentPath } from "./catalog";
@@ -60,7 +61,7 @@ export function CatalogSidebar({ selection, onNavigate }: CatalogSidebarProps) {
         <div id="catalog-tree" hidden={!expanded}>
           {entries.length > 0 ? (
             <ul>
-              {entries.map(({ slug, name }) => (
+              {entries.map(({ slug, name, isNew }) => (
                 <li key={slug}>
                   <a
                     className="catalog-tree-leaf"
@@ -69,6 +70,7 @@ export function CatalogSidebar({ selection, onNavigate }: CatalogSidebarProps) {
                     aria-current={slug === selection ? "page" : undefined}
                   >
                     {name}
+                    {isNew && <BetaChip>New</BetaChip>}
                   </a>
                 </li>
               ))}

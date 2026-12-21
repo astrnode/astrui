@@ -1,6 +1,7 @@
 import type { ElementType } from "react";
 import {
   AccentColorSetting,
+  Slider,
   AppBar,
   AppLogo,
   Avatar,
@@ -98,6 +99,7 @@ export const previewElements: Readonly<Record<string, ElementType>> = {
   figure: "figure",
   figcaption: "figcaption",
   AccentColorSetting,
+  Slider,
   AppBar,
   AppLogo,
   Avatar,

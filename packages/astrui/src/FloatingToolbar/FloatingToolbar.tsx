@@ -200,12 +200,9 @@ export const FloatingToolbar = ({
         innerWidth - getOuterWidth(moreButton) - surfaceGap,
       );
       visibleCount = 0;
-      for (let index = 1; index < prefixWidths.length; index += 1) {
-        if ((prefixWidths[index] ?? 0) <= controlsWidth + 0.5) {
-          visibleCount = index;
-        } else {
-          break;
-        }
+      for (const width of prefixWidths.slice(1)) {
+        if (width > controlsWidth + 0.5) break;
+        visibleCount += 1;
       }
     }
 
@@ -224,10 +221,9 @@ export const FloatingToolbar = ({
   }, [hidden]);
 
   const focusRequestedItem = useCallback(
-    (container: HTMLElement | null) => {
-      if (!container || !requestedItemId) return;
-      const item = container.querySelector<HTMLElement>(
-        `[data-toolbar-item="${CSS.escape(requestedItemId)}"]`,
+    (container: HTMLElement | null, itemId: string) => {
+      const item = container?.querySelector<HTMLElement>(
+        `[data-toolbar-item="${CSS.escape(itemId)}"]`,
       );
       if (!item) return;
       item.scrollIntoView({ block: "nearest", inline: "end" });
@@ -236,25 +232,23 @@ export const FloatingToolbar = ({
       );
       focusTarget?.focus();
     },
-    [requestedItemId],
+    [],
   );
 
   useEffect(() => {
     if (!requestedItemId || measuring) return;
     if (!overflowedItemIds.has(requestedItemId)) {
-      focusRequestedItem(controlsRef.current);
+      focusRequestedItem(controlsRef.current, requestedItemId);
       return;
     }
 
-    if (moreButtonRef.current) {
-      setOverflowAnchorEl(moreButtonRef.current);
-    }
+    setOverflowAnchorEl(moreButtonRef.current);
   }, [focusRequestedItem, measuring, overflowedItemIds, requestedItemId]);
 
   useEffect(() => {
     if (!overflowAnchorEl || !requestedItemId) return;
     const timeoutId = window.setTimeout(
-      () => focusRequestedItem(overflowControlsRef.current),
+      () => focusRequestedItem(overflowControlsRef.current, requestedItemId),
       0,
     );
     return () => window.clearTimeout(timeoutId);
