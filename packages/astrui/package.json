@@ -280,7 +280,7 @@
     "@dnd-kit/sortable": "7.0.2",
     "@floating-ui/react": "0.27.20",
     "@tanstack/react-table": "8.21.3",
-    "@uiw/react-color": "2.10.7",
+    "@uiw/react-color": "2.10.11",
     "clsx": "2.1.1",
     "lexorank": "1.0.5",
     "memoize-one": "7.0.0",
