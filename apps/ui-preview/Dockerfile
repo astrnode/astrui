@@ -15,7 +15,7 @@ COPY apps/ui-preview/ apps/ui-preview/
 RUN pnpm --dir packages/astrui build \
     && pnpm --dir apps/ui-preview build
 
-FROM nginx/nginx-unprivileged:stable-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+FROM nginx/nginx-unprivileged:stable-alpine@sha256:b21a4fb0c5ab736b3f6f6f268d1b99880a1e5b3d45bab58791280ec317aaa25d
 
 LABEL org.opencontainers.image.source="https://github.com/astrnode/astrui" \
       org.opencontainers.image.description="Astrui interactive component catalog"
