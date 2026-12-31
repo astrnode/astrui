@@ -253,8 +253,8 @@ importers:
         specifier: 8.21.3
         version: 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@uiw/react-color':
-        specifier: 2.10.7
-        version: 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.10.15
+        version: 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -283,8 +283,8 @@ importers:
         specifier: 1.3.3
         version: 1.3.3
       zustand:
-        specifier: 5.1.0
-        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: 5.1.1
+        version: 5.1.1(@types/react@19.3.3)(react@19.3.1)
     devDependencies:
       '@tailwindcss/cli':
         specifier: 4.3.5
@@ -1298,151 +1298,151 @@ packages:
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
-  '@uiw/color-convert@2.10.7':
-    resolution: {integrity: sha512-8Ivew5K0WFSrGsSJhlFZHuJuDuKi6BVx/8IaP1Q/nUJTr/Pl4UVYhBOrRlOjl9n8i+kFdpLnl99reYz2OXGh5A==}
+  '@uiw/color-convert@2.10.15':
+    resolution: {integrity: sha512-e+NYQo6wjVzj0gnbthWiQVDO+hbNo6lZidxLogHcTzhloaAg3UAcbKRiBV372UTaG3+2JLG3dsfuWnxItm/k2Q==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
 
-  '@uiw/react-color-alpha@2.10.7':
-    resolution: {integrity: sha512-SQ+irmA5GFiiCLslOue1s+Z48u8nZZwwaHlBlyon/je6wIcRVXx+5gU9vjwJ+ISzXVf9PKg/9f4rc7j4BH1sJQ==}
-    peerDependencies:
-      '@babel/runtime': '>=7.19.0'
-      react: '>=16.9.0'
-      react-dom: '>=16.9.0'
-
-  '@uiw/react-color-block@2.10.7':
-    resolution: {integrity: sha512-++v9FsLd7umJG19Jm49oPouBxVnE6JRZyVDhSgvL4NnT6W2cd4n2mFRl5Zgxl+oMArLiQBlFqemasGGrK7m8SQ==}
+  '@uiw/react-color-alpha@2.10.15':
+    resolution: {integrity: sha512-gqSTBpr8BvRGHfQtoDdpSMhH/wM2aiQTwMtlwfbTtfisIhFLjFEp/JnffXJiu1JSt/Toi3Z9XEFJ7rQJw954eg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-chrome@2.10.7':
-    resolution: {integrity: sha512-DeptYw9triZFnExc/7z+nR5OvlIw32EwNU+AzSgKLul4x+3twuqllL1LJXerRk3DK7miBx3jgzDcuj2XHAYL9w==}
+  '@uiw/react-color-block@2.10.15':
+    resolution: {integrity: sha512-QczqrteoQhSSId/8cGH+PeZOpJ1QmNUWm7FlPyHm4XtK4xPZ2pWKdooebaaVyg5fCMUE5MAiyUDkKZseQos8ZQ==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-circle@2.10.7':
-    resolution: {integrity: sha512-qiraWWPY/lntRV5cK4+i/c4clr+3ziGI9ZqEcoL2wEpnCSAcLIOWWJN145LEw0M/KGc85m1jT9kW3letSYPTng==}
+  '@uiw/react-color-chrome@2.10.15':
+    resolution: {integrity: sha512-l23jqMKwHvEA6RzSBdYUvnMK7OHI/9bMxHxRDT7wffPRWPZCLTkIkseEKShV5CgIlUkBt/ZUnHacZYtfGvya6g==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-colorful@2.10.7':
-    resolution: {integrity: sha512-kfSu9dwhzlGltSjGzNCPEQLc/cQpxLsoRPZ6P6HrIYaF0+rKAxpydC/Pf/Vs2EtNoOOukUcIWhdjojwOMJkmeA==}
+  '@uiw/react-color-circle@2.10.15':
+    resolution: {integrity: sha512-CqC7aJ6L0apRY0hvldAEHLX5obnqTWRYctzAUKZ1HAnpPVNuQcuMdkZghcOD294z2D+NX3brICUczd51w26pug==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-compact@2.10.7':
-    resolution: {integrity: sha512-fhguyZRzOgqi1tKExOLg1yBwY8YSx6h8Y1jB5TFmZKSiqFVbEZ22jGElLTrp4rBgD8MtIr5oKULuDmqV/5J+Gw==}
+  '@uiw/react-color-colorful@2.10.15':
+    resolution: {integrity: sha512-M3hQ+e19m3CCy0r4ozmZnSYnOFfkzilW3TGM/19DZTPwJ7HxKoTs234NvH9hlbOtWdfahFOoz3TzgLb5B7AAMQ==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-editable-input-hsla@2.10.7':
-    resolution: {integrity: sha512-zSWtUck+mU+itcH//qSsis8Komav0FrEb5bpADL5u6TC7xFHim96ddb/SVF+nWQ4ZnRTtgwQycjyY0BuaEsZ+w==}
+  '@uiw/react-color-compact@2.10.15':
+    resolution: {integrity: sha512-yqFtDdQwLld76T7XQUrjMZqit41s8MpOnAre2TDEE200pCcE7q0/IDqRp9a6NFjSzkrXrtNXfqSb1pVXAzyUzg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-editable-input-rgba@2.10.7':
-    resolution: {integrity: sha512-25GO9ZuApsCb6rtENM795r88BWfA53AM9aGqzAg35IKj5gtstLxKn4/Cb2ACWZqVxZWmZATrDhOVi5Bro+iAzg==}
+  '@uiw/react-color-editable-input-hsla@2.10.15':
+    resolution: {integrity: sha512-T5Fjsf8SFUr5VVrNNT33Xzv0CA10xYysTejCnB+UV0ge0Bhla2NXu3XtSf35v5tTS2s6N2F9SEx3j/SQPmRREg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-editable-input@2.10.7':
-    resolution: {integrity: sha512-CXhMI1ftPL9g6j8EDRBxv8NoLH3IjmKVptMIDIy7jQqJCQXoSLo+hacggsavpVd0cOBkDuqZGrWj7OW3BU2srQ==}
+  '@uiw/react-color-editable-input-rgba@2.10.15':
+    resolution: {integrity: sha512-IoIz+6W10Sph8CZfGKjqvxKTb7KKZKsAGeUS/J0WHMBjhBnfhB7uHYUb2iDcq+w5e0vFXi0XEum6KzftPySI3w==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-github@2.10.7':
-    resolution: {integrity: sha512-kZtnZBhEjZaMuoWIOguLWYjwOAsStIwRdQMGySb4zy3FSDaFhUKw0PydPYS6lFYXqKRcxMB7rmgy1GWId2c5Fw==}
+  '@uiw/react-color-editable-input@2.10.15':
+    resolution: {integrity: sha512-eK26dYuKKBDkVat4BZYu85gU13fRMgW9YYr+zQhdAEDNP1wXmUjpaAx4ycYutN+zB3E+Is4taSMhfgy5BzgU8A==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-hue@2.10.7':
-    resolution: {integrity: sha512-FM3zCps530RAp05mlSgHGJsqOaoe+8l6Z9tnn6DYP5cfYBNu5OpxVyfsOFd3L8PQSg1mvT41liQZo5qO1k4JxQ==}
+  '@uiw/react-color-github@2.10.15':
+    resolution: {integrity: sha512-IGM3ODuZxpErcxyUPjDzu11EI3SrHnPdUQwkxJZbJUwbOVb4eZw+WxjTg1trhk4mVhsqHhrqVTHwRoUgQTrwGQ==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-material@2.10.7':
-    resolution: {integrity: sha512-kNDyUdP3nft11lXEFSlYko/GpbcoldzksHi+tze2tcLUcivXV1QsczsQdmWJDlI0maz8QDb84VfGkB4Tfle9+g==}
+  '@uiw/react-color-hue@2.10.15':
+    resolution: {integrity: sha512-hUzjd4gUAtnh1X4w516+p1yaj5KNzpM+xcRxTsQrKsX2447zcg8+NAXfRwIjm4WoUmAHwe9oQDRTaXNrtx0TvA==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-name@2.10.7':
-    resolution: {integrity: sha512-LNyIwLPiPVumWHPJusK8pLJaT1rFS3xrGeTwPJVXb7ZZyG7gyYpuc8ZnMsw1NSqurlF/4dEl4/0g6jIV8+/arw==}
-    peerDependencies:
-      '@babel/runtime': '>=7.19.0'
-
-  '@uiw/react-color-saturation@2.10.7':
-    resolution: {integrity: sha512-zv8yFVO+jIPf31nc5SOOSyMrpwLenuYjF/yYRKNkYFMmbGU06Aln6fYDDangRYGPQ5ARAoyi6hD9cF6v2Ed3+g==}
+  '@uiw/react-color-material@2.10.15':
+    resolution: {integrity: sha512-Xubq0j7503Py4vJa3AG/XduZj5ySh2J49Umlz4Llv/8LmQUh6licrQZnm2SV8F6Pzl0QKZt6zSwny4n1ZWHO3A==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-shade-slider@2.10.7':
-    resolution: {integrity: sha512-yRB+WgjxdPK+k6KO26lUwOOHWpBUdoREcaLODDm3WCtfQgMvQDbicHk4ycpCJAl28+HhZExgxUZzFTh1g8XqzQ==}
+  '@uiw/react-color-name@2.10.15':
+    resolution: {integrity: sha512-fvHlqdBZmWHDX2XtAzR1GnsZ4RbXX3kR4ivUsdyVwkUv373ECdtDRXvEka0BXj2VX6DjIZFgy8grKWLbGOA+Jg==}
+    peerDependencies:
+      '@babel/runtime': '>=7.19.0'
+
+  '@uiw/react-color-saturation@2.10.15':
+    resolution: {integrity: sha512-ryK+qHNW0RpRqKkBfw5sid+qKjTg1j2AJnfk2jRjnIAZjVot3Poa0+8PH+apuIeqNHNg8nsT0iTwzPaseTxMZg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-sketch@2.10.7':
-    resolution: {integrity: sha512-QmMUsxN5Yz2ZyVKSd0NsaYLOmUKv2wEE5ZqKu698gbZv0n/eacbOtwi9OW1k0iAOM3w38ti7UMKDO0omGRBGDg==}
+  '@uiw/react-color-shade-slider@2.10.15':
+    resolution: {integrity: sha512-mBincwNBLONBBsw6sUVqEYOG1GrqzifUm60HKuDqzOhmPfLR+eg1ZRZ6QtKNO8VIUaKymDXqrneblK/ZdbNHLg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-slider@2.10.7':
-    resolution: {integrity: sha512-d8cp6pw5qKQcK9CLE3lY6sYo20lfFWwxJ1b+A4+UIIHidbPgbc7TVxlgAbTlpHUiJM0tyglJv8KEATqNYiYUgQ==}
+  '@uiw/react-color-sketch@2.10.15':
+    resolution: {integrity: sha512-ykd7vi3mt2e+3FSvXosWJ8YL+cYo7uJZyOQBXDOju/qTq4PnDxiMWb4OvYQk2vPcTX+etz+gBoh5nHHYfoFpmQ==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-swatch@2.10.7':
-    resolution: {integrity: sha512-WrDeWOVSXv02xRYTFDVhBCP3ZoldLZe/yDmP3J5YocR3Ad6kPox8s1y61zqrtB1oqjkbr/M9KlAKHGuatvk7Lw==}
+  '@uiw/react-color-slider@2.10.15':
+    resolution: {integrity: sha512-d5BpJMXAPxiOK0SSeus0FAzkf/Jao9imJLJ/gIKZN+n4D0OTsISaYRp9Q4RKX8vgn6zpUbCoYk5EjjzN3fHsVg==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color-wheel@2.10.7':
-    resolution: {integrity: sha512-NdYa/mM1crJT6c2MAixktE1Okzq1JNgnl/9C+FV/xzpEfeSGcnNeJAAo9paZaVROW4bw0N5iKtOSNqtOWcjhig==}
+  '@uiw/react-color-swatch@2.10.15':
+    resolution: {integrity: sha512-dF4tsAFP7DPNYSuRSsKI54RC27ucCLTVuPfaWd7sH3o7YWyG8VuVZxmDfEHAqMsu4R8Fd78RurLfKSmg/gClXw==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-color@2.10.7':
-    resolution: {integrity: sha512-cUVwaYFwqa3TQPp6SUffXxHCkvJJNY3GLsxkQx93KawOg73cviTKcMmyLJb9+IOuuwWUwmCUFkZD2Pr56E4lrA==}
+  '@uiw/react-color-wheel@2.10.15':
+    resolution: {integrity: sha512-Bzvxi/2OJQHrQ9vpJ7FpWiW7AFoya0/teAuwCEsjJ18t+t3/rA8zAstLjhS1fE68jeay/9QotlLWI2wZdFVRrw==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
       react-dom: '>=16.9.0'
 
-  '@uiw/react-drag-event-interactive@2.10.7':
-    resolution: {integrity: sha512-kAk45kW6EDvpMrQXg9g+StQrlHYx+LbUCQ9hmmfSN9GYjFdfXAtmXsoxq6+2BWmGnUvMitP8as1j9NzttP8mUA==}
+  '@uiw/react-color@2.10.15':
+    resolution: {integrity: sha512-w0w/zWKHaBFbW9Ul7WJm1Pi2knFTNZh9YWY8FivPXOHqOo+tWNt9gPAGXQpnfDQNkgt66RY5K2eKpZ3E2ifw8A==}
+    peerDependencies:
+      '@babel/runtime': '>=7.19.0'
+      react: '>=16.9.0'
+      react-dom: '>=16.9.0'
+
+  '@uiw/react-drag-event-interactive@2.10.15':
+    resolution: {integrity: sha512-04j8MZ+6so7u/Cz3HB3YZhBEliYSc+5WjSs4n7VsxNRBeqjBYL0AwNoq9cetHouQYv+RsDHXTFB34miXglaYXA==}
     peerDependencies:
       '@babel/runtime': '>=7.19.0'
       react: '>=16.9.0'
@@ -2252,8 +2252,8 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  zustand@5.1.0:
-    resolution: {integrity: sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==}
+  zustand@5.1.1:
+    resolution: {integrity: sha512-gFaQOZA92bF7cdh3zdiL66Xu3tXPqiSTzCmQBUYqGwwOaEUX+khKyJfY4mSauIOuZ2fJ7f02roWTGBFwa5a0cg==}
     engines: {node: '>=12.20.0'}
     peerDependencies:
       '@types/react': '>=18.0.0'
@@ -3113,201 +3113,201 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
-  '@uiw/color-convert@2.10.7(@babel/runtime@7.27.6)':
+  '@uiw/color-convert@2.10.15(@babel/runtime@7.27.6)':
     dependencies:
       '@babel/runtime': 7.27.6
 
-  '@uiw/react-color-alpha@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-alpha@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-drag-event-interactive': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-drag-event-interactive': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-block@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-block@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-chrome@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-chrome@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-hsla': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-github': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-hue': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-saturation': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-hsla': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-github': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-hue': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-saturation': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-circle@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-circle@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-colorful@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-colorful@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-hue': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-saturation': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-hue': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-saturation': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-compact@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-compact@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-editable-input-hsla@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-editable-input-hsla@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-editable-input-rgba@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-editable-input-rgba@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-editable-input@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-editable-input@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-github@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-github@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-hue@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-hue@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-material@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-material@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-name@2.10.7(@babel/runtime@7.27.6)':
+  '@uiw/react-color-name@2.10.15(@babel/runtime@7.27.6)':
     dependencies:
       '@babel/runtime': 7.27.6
       colors-named: 1.0.5
       colors-named-hex: 1.0.4
 
-  '@uiw/react-color-saturation@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-saturation@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-drag-event-interactive': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-drag-event-interactive': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-shade-slider@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-shade-slider@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-sketch@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-sketch@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-hue': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-saturation': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-hue': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-saturation': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-slider@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-slider@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-swatch@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-swatch@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color-wheel@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color-wheel@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-drag-event-interactive': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-drag-event-interactive': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-color@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-color@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
-      '@uiw/color-convert': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-alpha': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-block': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-chrome': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-circle': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-colorful': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-compact': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-hsla': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-editable-input-rgba': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-github': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-hue': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-material': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-name': 2.10.7(@babel/runtime@7.27.6)
-      '@uiw/react-color-saturation': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-shade-slider': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-sketch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-slider': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-swatch': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@uiw/react-color-wheel': 2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/color-convert': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-alpha': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-block': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-chrome': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-circle': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-colorful': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-compact': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-hsla': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-editable-input-rgba': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-github': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-hue': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-material': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-name': 2.10.15(@babel/runtime@7.27.6)
+      '@uiw/react-color-saturation': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-shade-slider': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-sketch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-slider': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-swatch': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@uiw/react-color-wheel': 2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@uiw/react-drag-event-interactive@2.10.7(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@uiw/react-drag-event-interactive@2.10.15(@babel/runtime@7.27.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.27.6
       react: 19.3.1
@@ -4009,7 +4009,7 @@ snapshots:
 
   yaml@2.9.1: {}
 
-  zustand@5.1.0(@types/react@19.3.3)(react@19.3.1):
+  zustand@5.1.1(@types/react@19.3.3)(react@19.3.1):
     optionalDependencies:
       '@types/react': 19.3.3
       react: 19.3.1
